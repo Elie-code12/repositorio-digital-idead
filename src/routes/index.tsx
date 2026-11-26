@@ -3,6 +3,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Search } from "lucide-react";
 import { RESOURCES, type ResourceType } from "@/data/resources";
 import { ResourceCard } from "@/components/ResourceCard";
+import { HeroNetworkBackground } from "@/components/HeroNetworkBackground";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -44,8 +45,9 @@ function Index() {
 
   return (
     <div className="bg-background">
-      <section className="border-b border-border bg-surface-subtle">
-        <div className="mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 sm:py-18 lg:px-8">
+      <section className="relative overflow-hidden border-b border-border bg-surface-subtle">
+        <HeroNetworkBackground />
+        <div className="relative mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 sm:py-18 lg:px-8">
           <h1 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
             Repositorio Digital del IDEAD
           </h1>
