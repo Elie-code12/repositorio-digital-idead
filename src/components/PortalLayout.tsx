@@ -16,12 +16,11 @@ export function PortalLayout({ children }: { children: ReactNode }) {
   const activeTipo = params.get("tipo");
   const isHome = location.pathname === "/";
   const isOva = location.pathname === "/catalogo" && activeTipo === "OVA";
-  const isPracticas =
-    location.pathname === "/catalogo" && activeTipo === "Práctica pedagógica";
+  const isPracticas = location.pathname === "/catalogo" && activeTipo === "Práctica pedagógica";
 
   const navLinkClass = (active: boolean) =>
     cn(
-      "border-b-2 py-1 text-sm font-semibold transition-colors whitespace-nowrap",
+      "flex min-h-11 items-center justify-center border-b-2 py-2 text-sm font-semibold transition-colors whitespace-nowrap",
       active
         ? "border-primary text-primary"
         : "border-transparent text-foreground hover:text-primary-dark",
@@ -30,26 +29,29 @@ export function PortalLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-sm">
-        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-y-2 px-4 py-3 sm:px-6 lg:flex lg:justify-between lg:gap-6 lg:px-8">
           <Link
             to="/"
-            className="flex items-center gap-3 sm:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+            className="col-span-2 mx-auto grid w-full min-w-0 max-w-[29rem] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-5 lg:mx-0 lg:w-[29rem] lg:shrink-0"
             aria-label="Inicio — Repositorio Digital del IDEAD, Universidad del Tolima"
           >
             <img
               src={utLogo.url}
               alt="Universidad del Tolima"
-              className="h-8 w-auto object-contain sm:h-10"
+              className="h-14 w-full min-w-0 object-contain sm:h-18 lg:h-20"
             />
-            <span aria-hidden="true" className="h-7 w-px bg-border sm:h-9" />
+            <span aria-hidden="true" className="h-12 w-px shrink-0 bg-border sm:h-16" />
             <img
               src={ideadLogo.url}
               alt="IDEAD en los Territorios"
-              className="h-8 w-auto object-contain sm:h-10"
+              className="h-14 w-full min-w-0 object-contain sm:h-18 lg:h-20"
             />
           </Link>
 
-          <nav aria-label="Navegación principal" className="flex items-center gap-5 sm:gap-7">
+          <nav
+            aria-label="Navegación principal"
+            className="col-span-2 mx-auto grid min-w-0 grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-4 sm:gap-7 lg:mx-0 lg:shrink-0"
+          >
             <Link to="/" className={navLinkClass(isHome)}>
               Inicio
             </Link>

@@ -169,11 +169,40 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    letter-spacing: 0;
   }
 
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
+  }
+}
+
+/* Keep the same edge mesh at every width; the central fade protects reading. */
+.hero-network-edge {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: clamp(150px, 32%, 480px);
+}
+
+.hero-network-fade {
+  background: radial-gradient(
+    ellipse at center,
+    var(--background) 0%,
+    var(--background) 42%,
+    transparent 90%
+  );
+}
+
+@media (min-width: 640px) {
+  .hero-network-fade {
+    background: radial-gradient(
+      ellipse at center,
+      var(--background) 0%,
+      var(--background) 32%,
+      transparent 80%
+    );
   }
 }

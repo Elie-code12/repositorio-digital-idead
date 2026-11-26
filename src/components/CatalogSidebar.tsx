@@ -11,6 +11,7 @@ import {
   type ResourceType,
 } from "@/data/resources";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 interface CatalogSidebarProps {
   filters: CatalogFilters;
@@ -22,9 +23,11 @@ interface CatalogSidebarProps {
 function FilterForm({
   filters,
   onUpdate,
+  idPrefix,
 }: {
   filters: CatalogFilters;
   onUpdate: (patch: Partial<CatalogFilters>) => void;
+  idPrefix: string;
 }) {
   const showDewey = !filters.tipo || filters.tipo === "OVA";
   const showPracticeFilters = !filters.tipo || filters.tipo === "Práctica pedagógica";
@@ -42,14 +45,14 @@ function FilterForm({
 
   const radioButtonClass = (active: boolean) =>
     cn(
-      "w-full rounded-md border px-3 py-1.5 text-left text-xs font-medium transition-colors",
+      "h-auto min-h-11 w-full justify-start whitespace-normal rounded-md border px-3 py-1.5 text-left text-xs font-medium shadow-none transition-colors",
       active
         ? "border-accent-strong bg-accent text-primary-dark font-semibold"
         : "border-border bg-background text-foreground hover:bg-surface-subtle",
     );
 
   const selectClass =
-    "w-full rounded-md border border-input bg-background px-3 py-2 text-xs text-foreground focus:border-accent-strong focus:outline-none focus:ring-2 focus:ring-ring/30";
+    "min-h-11 w-full min-w-0 rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-accent-strong focus:outline-none focus:ring-2 focus:ring-ring/30";
 
   return (
     <div className="space-y-6">
@@ -58,40 +61,43 @@ function FilterForm({
           Tipo de contenido
         </legend>
         <div className="flex flex-col gap-1.5">
-          <button
+          <Button
+            variant="outline"
             type="button"
             onClick={() => handleTypeChange(undefined)}
             className={radioButtonClass(!filters.tipo)}
           >
             Todos
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="outline"
             type="button"
             onClick={() => handleTypeChange("OVA")}
             className={radioButtonClass(filters.tipo === "OVA")}
           >
             OVA
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="outline"
             type="button"
             onClick={() => handleTypeChange("Práctica pedagógica")}
             className={radioButtonClass(filters.tipo === "Práctica pedagógica")}
           >
             Práctica pedagógica
-          </button>
+          </Button>
         </div>
       </fieldset>
 
       {showDewey && (
         <div className="space-y-2">
           <label
-            htmlFor="filter-dewey"
+            htmlFor={`${idPrefix}-dewey`}
             className="block text-xs font-bold uppercase tracking-wide text-muted-foreground"
           >
             Clase de Dewey (OVA)
           </label>
           <select
-            id="filter-dewey"
+            id={`${idPrefix}-dewey`}
             value={filters.dewey ?? ""}
             onChange={(e) => onUpdate({ dewey: e.target.value || undefined })}
             className={selectClass}
@@ -110,13 +116,13 @@ function FilterForm({
         <>
           <div className="space-y-2">
             <label
-              htmlFor="filter-cat"
+              htmlFor={`${idPrefix}-cat`}
               className="block text-xs font-bold uppercase tracking-wide text-muted-foreground"
             >
               CAT
             </label>
             <select
-              id="filter-cat"
+              id={`${idPrefix}-cat`}
               value={filters.cat ?? ""}
               onChange={(e) =>
                 onUpdate({ cat: (e.target.value || undefined) as CatName | undefined })
@@ -134,13 +140,13 @@ function FilterForm({
 
           <div className="space-y-2">
             <label
-              htmlFor="filter-programa"
+              htmlFor={`${idPrefix}-programa`}
               className="block text-xs font-bold uppercase tracking-wide text-muted-foreground"
             >
               Programa de pregrado
             </label>
             <select
-              id="filter-programa"
+              id={`${idPrefix}-programa`}
               value={filters.programa ?? ""}
               onChange={(e) => onUpdate({ programa: e.target.value || undefined })}
               className={selectClass}
@@ -158,13 +164,13 @@ function FilterForm({
 
       <div className="space-y-2">
         <label
-          htmlFor="filter-formato"
+          htmlFor={`${idPrefix}-formato`}
           className="block text-xs font-bold uppercase tracking-wide text-muted-foreground"
         >
           Formato
         </label>
         <select
-          id="filter-formato"
+          id={`${idPrefix}-formato`}
           value={filters.formato ?? ""}
           onChange={(e) =>
             onUpdate({ formato: (e.target.value || undefined) as ResourceFormat | undefined })
@@ -182,13 +188,13 @@ function FilterForm({
 
       <div className="space-y-2">
         <label
-          htmlFor="filter-anio"
+          htmlFor={`${idPrefix}-anio`}
           className="block text-xs font-bold uppercase tracking-wide text-muted-foreground"
         >
           Año
         </label>
         <select
-          id="filter-anio"
+          id={`${idPrefix}-anio`}
           value={filters.anio ?? ""}
           onChange={(e) => onUpdate({ anio: e.target.value || undefined })}
           className={selectClass}
@@ -213,19 +219,21 @@ export function CatalogSidebar({
 }: CatalogSidebarProps) {
   return (
     <>
-      <aside className="hidden lg:block lg:w-64 lg:shrink-0">
-        <div className="sticky top-24 rounded-lg border border-border bg-surface-subtle p-5">
+      <aside className="hidden min-w-0 lg:block lg:w-64 lg:shrink-0">
+        <div className="sticky top-32 max-h-[calc(100dvh-9rem)] overflow-y-auto rounded-lg border border-border bg-surface-subtle p-5">
           <h2 className="mb-4 font-display text-sm font-bold text-foreground">Filtros</h2>
-          <FilterForm filters={filters} onUpdate={onUpdate} />
+          <FilterForm filters={filters} onUpdate={onUpdate} idPrefix="desktop-filter" />
         </div>
       </aside>
 
-      <div className="lg:hidden">
-        <button
+      <div className="min-w-0 lg:hidden">
+        <Button
+          variant="outline"
           type="button"
           onClick={() => onMobileOpenChange(!mobileOpen)}
-          className="inline-flex items-center gap-2 rounded-md border border-border bg-surface-subtle px-3.5 py-2 text-sm font-semibold text-foreground hover:border-accent-strong"
+          className="h-auto min-h-11 gap-2 rounded-md border-border bg-surface-subtle px-3.5 py-2 text-sm font-semibold text-foreground shadow-none hover:border-accent-strong"
           aria-expanded={mobileOpen}
+          aria-controls="mobile-catalog-filters"
         >
           {mobileOpen ? (
             <>
@@ -238,11 +246,14 @@ export function CatalogSidebar({
               Filtros
             </>
           )}
-        </button>
+        </Button>
 
         {mobileOpen && (
-          <div className="mt-3 rounded-lg border border-border bg-surface-subtle p-5">
-            <FilterForm filters={filters} onUpdate={onUpdate} />
+          <div
+            id="mobile-catalog-filters"
+            className="mt-3 rounded-lg border border-border bg-surface-subtle p-5"
+          >
+            <FilterForm filters={filters} onUpdate={onUpdate} idPrefix="mobile-filter" />
           </div>
         )}
       </div>

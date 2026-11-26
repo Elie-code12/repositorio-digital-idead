@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { RepositoryResource } from "@/data/resources";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 interface ResourceCardProps {
   resource: RepositoryResource;
@@ -10,7 +11,7 @@ export function ResourceCard({ resource }: ResourceCardProps) {
   const isOva = resource.type === "OVA";
 
   return (
-    <article className="flex h-full flex-col justify-between rounded-lg border border-border bg-card p-5 transition-colors hover:border-accent-strong">
+    <article className="flex h-full min-w-0 flex-col justify-between rounded-lg border border-border bg-card p-5 [overflow-wrap:anywhere] transition-colors hover:border-accent-strong">
       <div className="space-y-3">
         <span
           className={cn(
@@ -38,15 +39,17 @@ export function ResourceCard({ resource }: ResourceCardProps) {
         <p className="text-xs font-medium text-foreground/85">{resource.classificationLabel}</p>
       </div>
 
-      <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-3.5">
-        <span className="text-xs text-muted-foreground">{resource.formatLabel}</span>
-        <Link
-          to="/recurso/$id"
-          params={{ id: resource.id }}
-          className="inline-flex items-center rounded-md border border-primary px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+      <div className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-border pt-3.5 sm:flex sm:justify-between">
+        <span className="min-w-0 text-xs text-muted-foreground">{resource.formatLabel}</span>
+        <Button
+          asChild
+          variant="outline"
+          className="h-auto min-h-11 shrink-0 rounded-md border-primary px-3 py-1.5 text-xs font-semibold text-primary shadow-none hover:bg-primary hover:text-primary-foreground"
         >
-          Ver ficha
-        </Link>
+          <Link to="/recurso/$id" params={{ id: resource.id }}>
+            Ver ficha
+          </Link>
+        </Button>
       </div>
     </article>
   );

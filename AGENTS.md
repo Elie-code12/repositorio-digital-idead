@@ -32,3 +32,4 @@ use the editor.
 ## Project architecture
 
 - Keep all public repository mock records, taxonomies (Dewey 000–900, CAT, formats), and pure filter helpers in `src/data/resources.ts` so routes stay stateless and filter rules remain directly testable.
+- Render the decorative Hero network as independently anchored edge SVGs with semantic palette tokens and a central fade so narrow viewports retain visible nodes without compromising text legibility.

@@ -4,6 +4,7 @@ import { ChevronRight, ExternalLink, FileText, Globe } from "lucide-react";
 import { getRelatedResources, getResourceById } from "@/data/resources";
 import { ResourcePreviewModal } from "@/components/ResourcePreviewModal";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/recurso/$id")({
   loader: ({ params }) => {
@@ -44,9 +45,8 @@ function RecursoDetailPage() {
   const relatedResources = getRelatedResources(resource);
   const isOva = resource.type === "OVA";
   const isPdfOnly = resource.formats.includes("PDF") && !resource.externalUrl;
-  const actionLabel = isPdfOnly || resource.formats.includes("PDF")
-    ? "Ver / Descargar PDF"
-    : "Ver recurso";
+  const actionLabel =
+    isPdfOnly || resource.formats.includes("PDF") ? "Ver / Descargar PDF" : "Ver recurso";
 
   const pedagogicalRows =
     resource.type === "OVA"
@@ -119,14 +119,17 @@ function RecursoDetailPage() {
           <li aria-hidden="true">
             <ChevronRight className="h-3.5 w-3.5" />
           </li>
-          <li aria-current="page" className="font-medium text-foreground truncate max-w-[16rem] sm:max-w-md">
+          <li
+            aria-current="page"
+            className="min-w-0 max-w-full truncate font-medium text-foreground sm:max-w-md"
+          >
             {resource.title}
           </li>
         </ol>
       </nav>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-        <div className="space-y-8 lg:col-span-8">
+        <div className="min-w-0 space-y-8 [overflow-wrap:anywhere] lg:col-span-8">
           <header className="space-y-3 border-b border-border pb-6">
             <span
               className={cn(
@@ -166,7 +169,7 @@ function RecursoDetailPage() {
                     key={keyword}
                     to="/catalogo"
                     search={{ tag: keyword }}
-                    className="rounded-full border border-accent-soft bg-accent px-3 py-1 text-xs font-medium text-primary-dark transition-colors hover:border-accent-strong hover:bg-accent-soft/40"
+                    className="inline-flex min-h-11 max-w-full items-center rounded-full border border-accent-soft bg-accent px-3 py-1 text-xs font-medium text-primary-dark transition-colors hover:border-accent-strong hover:bg-accent-soft/40"
                   >
                     {keyword}
                   </Link>
@@ -191,32 +194,30 @@ function RecursoDetailPage() {
                   <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
                     {row.label}
                   </dt>
-                  <dd className="mt-1.5 text-sm leading-relaxed text-foreground/90">
-                    {row.value}
-                  </dd>
+                  <dd className="mt-1.5 text-sm leading-relaxed text-foreground/90">{row.value}</dd>
                 </div>
               ))}
             </dl>
           </section>
         </div>
 
-        <aside className="lg:col-span-4 lg:sticky lg:top-24">
-          <div className="rounded-lg border border-border bg-surface-subtle p-6">
+        <aside className="min-w-0 [overflow-wrap:anywhere] lg:sticky lg:top-32 lg:col-span-4">
+          <div className="rounded-lg border border-border bg-surface-subtle p-5 sm:p-6">
             {resource.externalUrl ? (
-              <a
-                href={resource.externalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-dark"
+              <Button
+                asChild
+                className="h-auto min-h-11 w-full gap-2 whitespace-normal rounded-md bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-none hover:bg-primary-dark"
               >
-                <span>{actionLabel}</span>
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              </a>
+                <a href={resource.externalUrl} target="_blank" rel="noopener noreferrer">
+                  <span>{actionLabel}</span>
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </Button>
             ) : (
-              <button
+              <Button
                 type="button"
                 onClick={() => setPreviewOpen(true)}
-                className="flex w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-dark"
+                className="h-auto min-h-11 w-full gap-2 whitespace-normal rounded-md bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-none hover:bg-primary-dark"
               >
                 {resource.formats.includes("PDF") ? (
                   <FileText className="h-4 w-4" aria-hidden="true" />
@@ -224,7 +225,7 @@ function RecursoDetailPage() {
                   <Globe className="h-4 w-4" aria-hidden="true" />
                 )}
                 <span>{actionLabel}</span>
-              </button>
+              </Button>
             )}
 
             <dl className="mt-6 space-y-4 border-t border-border pt-5 text-sm">

@@ -4,6 +4,7 @@ import { ArrowRight, Search } from "lucide-react";
 import { RESOURCES, type ResourceType } from "@/data/resources";
 import { ResourceCard } from "@/components/ResourceCard";
 import { HeroNetworkBackground } from "@/components/HeroNetworkBackground";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -48,7 +49,7 @@ function Index() {
       <section className="relative overflow-hidden border-b border-border bg-surface-subtle">
         <HeroNetworkBackground />
         <div className="relative mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 sm:py-18 lg:px-8">
-          <h1 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
+          <h1 className="font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
             Repositorio Digital del IDEAD
           </h1>
           <p className="mt-3 font-serif text-lg text-muted-foreground sm:text-xl">
@@ -69,14 +70,14 @@ function Index() {
                 id="home-search-type"
                 value={selectedType}
                 onChange={(e) => setSelectedType(e.target.value as "Todos" | ResourceType)}
-                className="rounded-md border border-input bg-surface-subtle px-3 py-2.5 text-sm font-medium text-foreground focus:border-accent-strong focus:outline-none focus:ring-2 focus:ring-ring/30 sm:w-48"
+                className="min-h-11 min-w-0 rounded-md border border-input bg-surface-subtle px-3 py-2.5 text-sm font-medium text-foreground focus:border-accent-strong focus:outline-none focus:ring-2 focus:ring-ring/30 sm:w-48 sm:shrink-0"
               >
                 <option value="Todos">Todos</option>
                 <option value="OVA">OVA</option>
                 <option value="Práctica pedagógica">Práctica pedagógica</option>
               </select>
 
-              <div className="relative flex-1">
+              <div className="relative min-w-0 flex-1">
                 <Search
                   aria-hidden="true"
                   className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
@@ -90,16 +91,16 @@ function Index() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Buscar por título, autoría, palabras clave o descripción..."
-                  className="w-full rounded-md bg-transparent py-2.5 pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+                  className="min-h-11 w-full min-w-0 rounded-md bg-transparent py-2.5 pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
                 />
               </div>
 
-              <button
+              <Button
                 type="submit"
-                className="inline-flex items-center justify-center rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-dark"
+                className="h-auto min-h-11 shrink-0 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-none hover:bg-primary-dark"
               >
                 Buscar
-              </button>
+              </Button>
             </div>
           </form>
         </div>
@@ -148,12 +149,14 @@ function Index() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-border pb-3">
-          <h2 className="font-display text-xl font-bold text-foreground">Recursos recientes</h2>
+        <div className="mb-6 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3 border-b border-border pb-3 sm:flex sm:justify-between sm:gap-4">
+          <h2 className="min-w-0 font-display text-xl font-bold text-foreground">
+            Recursos recientes
+          </h2>
           <Link
             to="/catalogo"
             search={{}}
-            className="text-sm font-semibold text-primary hover:text-primary-dark transition-colors"
+            className="max-w-28 shrink-0 text-right text-sm font-semibold text-primary transition-colors hover:text-primary-dark sm:max-w-none"
           >
             Ver catálogo completo
           </Link>

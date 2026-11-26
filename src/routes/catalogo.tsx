@@ -14,6 +14,7 @@ import {
 } from "@/data/resources";
 import { CatalogSidebar } from "@/components/CatalogSidebar";
 import { ResourceCard } from "@/components/ResourceCard";
+import { Button } from "@/components/ui/button";
 
 function parseCatalogSearch(raw: Record<string, unknown>): CatalogFilters {
   const result: CatalogFilters = {};
@@ -21,16 +22,10 @@ function parseCatalogSearch(raw: Record<string, unknown>): CatalogFilters {
   if (raw["tipo"] === "OVA" || raw["tipo"] === "Práctica pedagógica") {
     result.tipo = raw["tipo"];
   }
-  if (
-    typeof raw["dewey"] === "string" &&
-    DEWEY_CLASSES.some((c) => c.code === raw["dewey"])
-  ) {
+  if (typeof raw["dewey"] === "string" && DEWEY_CLASSES.some((c) => c.code === raw["dewey"])) {
     result.dewey = raw["dewey"];
   }
-  if (
-    typeof raw["cat"] === "string" &&
-    (CAT_LIST as readonly string[]).includes(raw["cat"])
-  ) {
+  if (typeof raw["cat"] === "string" && (CAT_LIST as readonly string[]).includes(raw["cat"])) {
     result.cat = raw["cat"] as CatName;
   }
   if (typeof raw["programa"] === "string" && raw["programa"].trim()) {
@@ -113,12 +108,12 @@ function CatalogoPage() {
   const activeChips: { key: keyof CatalogFilters; label: string }[] = [];
   if (filters.tipo) activeChips.push({ key: "tipo", label: `Tipo: ${filters.tipo}` });
   if (filters.dewey) {
-    const deweyLabel =
-      DEWEY_CLASSES.find((c) => c.code === filters.dewey)?.label ?? filters.dewey;
+    const deweyLabel = DEWEY_CLASSES.find((c) => c.code === filters.dewey)?.label ?? filters.dewey;
     activeChips.push({ key: "dewey", label: `Dewey: ${deweyLabel}` });
   }
   if (filters.cat) activeChips.push({ key: "cat", label: `CAT: ${filters.cat}` });
-  if (filters.programa) activeChips.push({ key: "programa", label: `Programa: ${filters.programa}` });
+  if (filters.programa)
+    activeChips.push({ key: "programa", label: `Programa: ${filters.programa}` });
   if (filters.formato) activeChips.push({ key: "formato", label: `Formato: ${filters.formato}` });
   if (filters.anio) activeChips.push({ key: "anio", label: `Año: ${filters.anio}` });
   if (filters.tag) activeChips.push({ key: "tag", label: `Palabra clave: ${filters.tag}` });
@@ -131,8 +126,7 @@ function CatalogoPage() {
         ? "Prácticas Pedagógicas"
         : "Catálogo del repositorio";
 
-  const countLabel =
-    filtered.length === 1 ? "1 resultado" : `${filtered.length} resultados`;
+  const countLabel = filtered.length === 1 ? "1 resultado" : `${filtered.length} resultados`;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
@@ -147,7 +141,7 @@ function CatalogoPage() {
           aria-label="Buscar en el catálogo"
           className="mt-4 flex max-w-2xl flex-col gap-2 sm:flex-row"
         >
-          <div className="relative flex-1">
+          <div className="relative min-w-0 flex-1">
             <Search
               aria-hidden="true"
               className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
@@ -161,19 +155,19 @@ function CatalogoPage() {
               value={queryInput}
               onChange={(e) => setQueryInput(e.target.value)}
               placeholder="Buscar por título, autoría, palabras clave o descripción..."
-              className="w-full rounded-md border border-input bg-background py-2 pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent-strong focus:outline-none focus:ring-2 focus:ring-ring/30"
+              className="min-h-11 w-full min-w-0 rounded-md border border-input bg-background py-2 pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent-strong focus:outline-none focus:ring-2 focus:ring-ring/30"
             />
           </div>
-          <button
+          <Button
             type="submit"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-dark"
+            className="h-auto min-h-11 shrink-0 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-none hover:bg-primary-dark"
           >
             Buscar
-          </button>
+          </Button>
         </form>
       </div>
 
-      <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
+      <div className="mt-6 grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:items-start lg:gap-8">
         <CatalogSidebar
           filters={filters}
           onUpdate={updateFilters}
@@ -182,35 +176,37 @@ function CatalogoPage() {
         />
 
         <div className="min-w-0 flex-1 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm font-semibold text-foreground" aria-live="polite">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex sm:justify-between">
+            <p className="min-w-0 text-sm font-semibold text-foreground" aria-live="polite">
               {countLabel}
             </p>
 
             {activeChips.length > 0 && (
-              <button
+              <Button
+                variant="link"
                 type="button"
                 onClick={clearAll}
-                className="text-xs font-semibold text-primary hover:text-primary-dark transition-colors"
+                className="h-auto min-h-11 shrink-0 px-0 text-xs font-semibold text-primary hover:text-primary-dark"
               >
                 Limpiar filtros
-              </button>
+              </Button>
             )}
           </div>
 
           {activeChips.length > 0 && (
             <div className="flex flex-wrap gap-2" aria-label="Filtros activos">
               {activeChips.map((chip) => (
-                <button
+                <Button
+                  variant="outline"
                   key={chip.key}
                   type="button"
                   onClick={() => updateFilters({ [chip.key]: undefined })}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-accent-soft bg-accent px-3 py-1 text-xs font-medium text-primary-dark transition-colors hover:border-accent-strong"
+                  className="h-auto min-h-11 max-w-full gap-1.5 whitespace-normal rounded-full border-accent-soft bg-accent px-3 py-1 text-left text-xs font-medium text-primary-dark shadow-none hover:border-accent-strong"
                 >
-                  <span>{chip.label}</span>
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{chip.label}</span>
+                  <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span className="sr-only">Quitar filtro {chip.label}</span>
-                </button>
+                </Button>
               ))}
             </div>
           )}
@@ -226,13 +222,14 @@ function CatalogoPage() {
               <p className="text-sm font-medium text-foreground">
                 No se encontraron recursos con los filtros seleccionados.
               </p>
-              <button
+              <Button
+                variant="outline"
                 type="button"
                 onClick={clearAll}
-                className="mt-4 inline-flex items-center rounded-md border border-primary px-4 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                className="mt-4 h-auto min-h-11 whitespace-normal rounded-md border-primary px-4 py-2 text-xs font-semibold text-primary shadow-none hover:bg-primary hover:text-primary-foreground"
               >
                 Restablecer filtros
-              </button>
+              </Button>
             </div>
           )}
         </div>
