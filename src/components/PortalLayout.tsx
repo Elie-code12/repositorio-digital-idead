@@ -71,8 +71,7 @@ export function PortalLayout({ children }: { children: ReactNode }) {
 
       <footer className="border-t border-border bg-surface-subtle">
         <div className="mx-auto max-w-7xl px-4 py-5 text-center text-xs text-muted-foreground sm:px-6 lg:px-8 sm:text-sm">
-          Unidad de Pedagogía y Mediaciones Tecnológicas (UPMT) · IDEAD · Universidad del Tolima ·
-          2026
+          Instituto de Educación a Distancia de la Universidad del Tolima 2026
         </div>
       </footer>
     </div>

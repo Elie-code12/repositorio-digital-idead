@@ -81,7 +81,7 @@ export const RESOURCES: RepositoryResource[] = [
     id: "ut-idead-ova-2026-001",
     title: "Objeto Virtual de Aprendizaje en Ciencias Sociales — Introducción",
     type: "OVA",
-    authors: "Diana Roxana Navarro (IDEAD - Universidad del Tolima)",
+    authors: "Diana Roxana Navarro",
     abstract:
       "Objeto Virtual de Aprendizaje orientado al área de Ciencias Sociales, diseñado para apoyar procesos de formación a distancia mediante contenidos estructurados, recursos interactivos y actividades guiadas.",
     keywords: ["Ciencias sociales", "OVA", "Educación a distancia", "IDEAD"],
@@ -113,7 +113,7 @@ export const RESOURCES: RepositoryResource[] = [
     id: "ut-idead-ova-2026-002",
     title: "Inglés en Movimiento — Objeto Virtual de Aprendizaje",
     type: "OVA",
-    authors: "Docente IDEAD - Universidad del Tolima",
+    authors: "Docente",
     abstract:
       "Objeto Virtual de Aprendizaje diseñado para fortalecer las competencias comunicativas en lengua inglesa a través de recursos multimedia dinámicos y actividades interactivas.",
     keywords: ["Inglés", "Lenguas", "Competencias comunicativas", "OVA", "IDEAD"],
@@ -145,7 +145,7 @@ export const RESOURCES: RepositoryResource[] = [
     id: "ut-idead-pp-2026-001",
     title: "Portafolio de Práctica Pedagógica VIII — Institución Educativa Bilbao, Sede La Ilusión",
     type: "Práctica pedagógica",
-    authors: "Yady (Docente en formación IDEAD - Universidad del Tolima)",
+    authors: "Yady",
     abstract:
       "Portafolio digital de la Práctica Pedagógica VIII en educación media (grado 10°), desarrollado en el corregimiento de Bilbao, Planadas (Tolima), que integra secuencias didácticas, guías de laboratorio, formación en Constitución Política y competencias ciudadanas, y reflexión sobre la praxis docente.",
     keywords: [
@@ -186,7 +186,7 @@ export const RESOURCES: RepositoryResource[] = [
     id: "ut-idead-ova-2025-003",
     title: "Pensamiento Computacional y Gestión de la Información Académica",
     type: "OVA",
-    authors: "Carlos Andrés Lozano (UPMT - IDEAD, Universidad del Tolima)",
+    authors: "Carlos Andrés Lozano",
     abstract:
       "Objeto Virtual de Aprendizaje orientado al desarrollo de habilidades de búsqueda crítica, organización de fuentes digitales y resolución algorítmica de problemas cotidianos en entornos de educación a distancia.",
     keywords: ["Pensamiento computacional", "Alfabetización informacional", "OVA", "HTML5"],
@@ -231,7 +231,7 @@ export const RESOURCES: RepositoryResource[] = [
     id: "ut-idead-ova-2025-004",
     title: "Ecología de Cuencas Altoandinas del Tolima — Módulo Interactivo",
     type: "OVA",
-    authors: "Martha Lucía Ramírez y Grupo de Mediaciones (IDEAD - Universidad del Tolima)",
+    authors: "Martha Lucía Ramírez y Grupo de Mediaciones",
     abstract:
       "Recurso educativo abierto centrado en la dinámica hídrica, la biodiversidad y la conservación de ecosistemas altoandinos del departamento del Tolima, con simulaciones y análisis de casos territoriales.",
     keywords: ["Ecología", "Cuencas hidrográficas", "Ciencias naturales", "Tolima", "OVA"],
@@ -276,7 +276,7 @@ export const RESOURCES: RepositoryResource[] = [
     id: "ut-idead-pp-2025-002",
     title: "Mediación Lectora y Escritura Creativa en Básica Primaria — I. E. Normal Superior de Ibagué",
     type: "Práctica pedagógica",
-    authors: "Laura Sofía Mendoza (Docente en formación IDEAD - Universidad del Tolima)",
+    authors: "Laura Sofía Mendoza",
     abstract:
       "Informe sistematizado de práctica pedagógica desarrollado con estudiantes de grado quinto en Ibagué, centrado en círculos de lectura literaria y producción de relatos cortos a partir de la memoria barrial.",
     keywords: [
@@ -329,7 +329,7 @@ export const RESOURCES: RepositoryResource[] = [
     id: "ut-idead-pp-2025-003",
     title: "Juego Simbólico y Desarrollo Socioemocional en Transición — Centro Educativo Rural Chicoral",
     type: "Práctica pedagógica",
-    authors: "Paola Andrea Ospina (Docente en formación IDEAD - Universidad del Tolima)",
+    authors: "Paola Andrea Ospina",
     abstract:
       "Sistematización de experiencia pedagógica en educación inicial orientada al reconocimiento de emociones y la convivencia en el aula rural a través de rincones de juego simbólico y literatura infantil.",
     keywords: [
@@ -381,7 +381,7 @@ export const RESOURCES: RepositoryResource[] = [
     id: "ut-idead-pp-2024-004",
     title: "Resolución de Problemas Matemáticos en Contexto Fluvial — I. E. Alfonso Palacio Rudas",
     type: "Práctica pedagógica",
-    authors: "Julián Esteban Quintero (Docente en formación IDEAD - Universidad del Tolima)",
+    authors: "Julián Esteban Quintero",
     abstract:
       "Portafolio web de práctica pedagógica en grado octavo en Honda (Tolima), que articula conceptos de proporcionalidad y estadística descriptiva con situaciones de medición y comercio local del río Magdalena.",
     keywords: [
