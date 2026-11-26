@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+
+- Keep all public repository mock records, taxonomies (Dewey 000–900, CAT, formats), and pure filter helpers in `src/data/resources.ts` so routes stay stateless and filter rules remain directly testable.

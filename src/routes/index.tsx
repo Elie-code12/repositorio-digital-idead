@@ -1,23 +1,168 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { ArrowRight, Search } from "lucide-react";
+import { RESOURCES, type ResourceType } from "@/data/resources";
+import { ResourceCard } from "@/components/ResourceCard";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Repositorio Digital del IDEAD — Universidad del Tolima" },
+      {
+        name: "description",
+        content:
+          "Consulta abierta de Objetos Virtuales de Aprendizaje y Prácticas Pedagógicas del IDEAD, Universidad del Tolima.",
+      },
+      { property: "og:title", content: "Repositorio Digital del IDEAD — Universidad del Tolima" },
+      {
+        property: "og:description",
+        content:
+          "Consulta abierta de Objetos Virtuales de Aprendizaje y Prácticas Pedagógicas del IDEAD, Universidad del Tolima.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const navigate = useNavigate();
+  const [query, setQuery] = useState("");
+  const [selectedType, setSelectedType] = useState<"Todos" | ResourceType>("Todos");
+
+  const recentResources = RESOURCES.slice(0, 6);
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const trimmed = query.trim();
+    const search: { q?: string; tipo?: ResourceType } = {};
+    if (trimmed) search.q = trimmed;
+    if (selectedType !== "Todos") search.tipo = selectedType;
+    void navigate({ to: "/catalogo", search });
+  };
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="bg-background">
+      <section className="border-b border-border bg-surface-subtle">
+        <div className="mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 sm:py-18 lg:px-8">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
+            Repositorio Digital del IDEAD
+          </h1>
+          <p className="mt-3 font-serif text-lg text-muted-foreground sm:text-xl">
+            Consulta abierta de Objetos Virtuales de Aprendizaje y Prácticas Pedagógicas
+          </p>
+
+          <form
+            onSubmit={handleSubmit}
+            role="search"
+            aria-label="Búsqueda transversal en el repositorio"
+            className="mx-auto mt-8 max-w-3xl"
+          >
+            <div className="flex flex-col gap-2 rounded-lg border border-border bg-background p-2 shadow-xs sm:flex-row sm:items-center">
+              <label htmlFor="home-search-type" className="sr-only">
+                Tipo de contenido
+              </label>
+              <select
+                id="home-search-type"
+                value={selectedType}
+                onChange={(e) => setSelectedType(e.target.value as "Todos" | ResourceType)}
+                className="rounded-md border border-input bg-surface-subtle px-3 py-2.5 text-sm font-medium text-foreground focus:border-accent-strong focus:outline-none focus:ring-2 focus:ring-ring/30 sm:w-48"
+              >
+                <option value="Todos">Todos</option>
+                <option value="OVA">OVA</option>
+                <option value="Práctica pedagógica">Práctica pedagógica</option>
+              </select>
+
+              <div className="relative flex-1">
+                <Search
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+                />
+                <label htmlFor="home-search-input" className="sr-only">
+                  Buscar por título, autoría, palabras clave o descripción
+                </label>
+                <input
+                  id="home-search-input"
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Buscar por título, autoría, palabras clave o descripción..."
+                  className="w-full rounded-md bg-transparent py-2.5 pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-dark"
+              >
+                Buscar
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section aria-label="Colecciones" className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <Link
+            to="/catalogo"
+            search={{ tipo: "OVA" }}
+            className="group flex flex-col justify-between rounded-lg border border-border bg-card p-6 transition-colors hover:border-accent-strong hover:bg-surface-subtle"
+          >
+            <div>
+              <h2 className="font-display text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+                Objetos Virtuales de Aprendizaje (OVA)
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Clasificados por las 10 clases principales de Dewey (000 a 900).
+              </p>
+            </div>
+            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-primary-dark">
+              Explorar OVA
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </Link>
+
+          <Link
+            to="/catalogo"
+            search={{ tipo: "Práctica pedagógica" }}
+            className="group flex flex-col justify-between rounded-lg border border-border bg-card p-6 transition-colors hover:border-accent-strong hover:bg-surface-subtle"
+          >
+            <div>
+              <h2 className="font-display text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+                Prácticas Pedagógicas
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Clasificadas por CAT y programas de pregrado del IDEAD.
+              </p>
+            </div>
+            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-primary-dark">
+              Explorar Prácticas Pedagógicas
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </Link>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-border pb-3">
+          <h2 className="font-display text-xl font-bold text-foreground">Recursos recientes</h2>
+          <Link
+            to="/catalogo"
+            search={{}}
+            className="text-sm font-semibold text-primary hover:text-primary-dark transition-colors"
+          >
+            Ver catálogo completo
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {recentResources.map((resource) => (
+            <ResourceCard key={resource.id} resource={resource} />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

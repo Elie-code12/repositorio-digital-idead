@@ -1,0 +1,68 @@
+import { describe, expect, it } from "vitest";
+import {
+  DEWEY_CLASSES,
+  RESOURCES,
+  filterResources,
+  getRelatedResources,
+} from "@/data/resources";
+
+describe("Repositorio IDEAD — datos y filtros", () => {
+  it("incluye 8 recursos (4 OVA y 4 Prácticas Pedagógicas) encabezados por los 3 casos reales", () => {
+    expect(RESOURCES).toHaveLength(8);
+    expect(RESOURCES.filter((r) => r.type === "OVA")).toHaveLength(4);
+    expect(RESOURCES.filter((r) => r.type === "Práctica pedagógica")).toHaveLength(4);
+
+    expect(RESOURCES[0]?.identifier).toBe("UT-IDEAD-OVA-2026-001");
+    expect(RESOURCES[0]?.externalUrl).toBe(
+      "https://sites.google.com/ut.edu.co/ova-diana-roxana-navarro/introducci%C3%B3n",
+    );
+    expect(RESOURCES[1]?.identifier).toBe("UT-IDEAD-OVA-2026-002");
+    expect(RESOURCES[1]?.externalUrl).toBe(
+      "https://sites.google.com/ut.edu.co/inglesenmovimiento/home?authuser=0",
+    );
+    expect(RESOURCES[2]?.identifier).toBe("UT-IDEAD-PP-2026-001");
+    expect(RESOURCES[2]?.externalUrl).toBe(
+      "https://practicaspedagogicasyady.netlify.app/html/institucion-educativa-bilbao-sede-ilusion",
+    );
+  });
+
+  it("expone las 10 clases principales de Dewey (000 a 900)", () => {
+    expect(DEWEY_CLASSES.map((c) => c.code)).toEqual([
+      "000",
+      "100",
+      "200",
+      "300",
+      "400",
+      "500",
+      "600",
+      "700",
+      "800",
+      "900",
+    ]);
+  });
+
+  it("combina filtros de tipo, Dewey, CAT, formato, año, palabra clave y texto libre", () => {
+    expect(filterResources(RESOURCES, { tipo: "OVA", dewey: "300" })).toHaveLength(1);
+    expect(
+      filterResources(RESOURCES, {
+        tipo: "Práctica pedagógica",
+        cat: "Chaparral",
+        anio: "2026",
+      })[0]?.identifier,
+    ).toBe("UT-IDEAD-PP-2026-001");
+    expect(filterResources(RESOURCES, { formato: "PDF" })).toHaveLength(2);
+    expect(filterResources(RESOURCES, { tag: "Planadas" })[0]?.identifier).toBe(
+      "UT-IDEAD-PP-2026-001",
+    );
+    expect(filterResources(RESOURCES, { q: "Diana Roxana" })[0]?.identifier).toBe(
+      "UT-IDEAD-OVA-2026-001",
+    );
+  });
+
+  it("resuelve relaciones válidas para cada recurso", () => {
+    for (const resource of RESOURCES) {
+      const related = getRelatedResources(resource);
+      expect(related.length).toBeGreaterThan(0);
+    }
+  });
+});
