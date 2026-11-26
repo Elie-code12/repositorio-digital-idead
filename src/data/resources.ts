@@ -113,7 +113,7 @@ export const RESOURCES: RepositoryResource[] = [
     id: "ut-idead-ova-2026-002",
     title: "Inglés en Movimiento — Objeto Virtual de Aprendizaje",
     type: "OVA",
-    authors: "Docente",
+    authors: "Dilan Fabian Romero Quintero",
     abstract:
       "Objeto Virtual de Aprendizaje diseñado para fortalecer las competencias comunicativas en lengua inglesa a través de recursos multimedia dinámicos y actividades interactivas.",
     keywords: ["Inglés", "Lenguas", "Competencias comunicativas", "OVA", "IDEAD"],
@@ -231,7 +231,7 @@ export const RESOURCES: RepositoryResource[] = [
     id: "ut-idead-ova-2025-004",
     title: "Ecología de Cuencas Altoandinas del Tolima — Módulo Interactivo",
     type: "OVA",
-    authors: "Martha Lucía Ramírez y Grupo de Mediaciones",
+    authors: "Martha Lucía Ramírez",
     abstract:
       "Recurso educativo abierto centrado en la dinámica hídrica, la biodiversidad y la conservación de ecosistemas altoandinos del departamento del Tolima, con simulaciones y análisis de casos territoriales.",
     keywords: ["Ecología", "Cuencas hidrográficas", "Ciencias naturales", "Tolima", "OVA"],
