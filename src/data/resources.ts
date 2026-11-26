@@ -84,7 +84,7 @@ export const RESOURCES: RepositoryResource[] = [
     authors: "Diana Roxana Navarro",
     abstract:
       "Objeto Virtual de Aprendizaje orientado al área de Ciencias Sociales, diseñado para apoyar procesos de formación a distancia mediante contenidos estructurados, recursos interactivos y actividades guiadas.",
-    keywords: ["Ciencias sociales", "OVA", "Educación a distancia", "IDEAD"],
+    keywords: ["Ciencias sociales", "Educación a distancia", "Mediación pedagógica con TIC"],
     deweyCode: "300",
     classificationLabel: "300 - Ciencias sociales",
     publicationYear: "2026",
@@ -116,7 +116,12 @@ export const RESOURCES: RepositoryResource[] = [
     authors: "Dilan Fabian Romero Quintero",
     abstract:
       "Objeto Virtual de Aprendizaje diseñado para fortalecer las competencias comunicativas en lengua inglesa a través de recursos multimedia dinámicos y actividades interactivas.",
-    keywords: ["Inglés", "Lenguas", "Competencias comunicativas", "OVA", "IDEAD"],
+    keywords: [
+      "Inglés",
+      "Aprendizaje de lenguas extranjeras",
+      "Competencias comunicativas",
+      "Comprensión auditiva",
+    ],
     deweyCode: "400",
     classificationLabel: "400 - Lenguas",
     publicationYear: "2026",
@@ -149,7 +154,6 @@ export const RESOURCES: RepositoryResource[] = [
     abstract:
       "Portafolio digital de la Práctica Pedagógica VIII en educación media (grado 10°), desarrollado en el corregimiento de Bilbao, Planadas (Tolima), que integra secuencias didácticas, guías de laboratorio, formación en Constitución Política y competencias ciudadanas, y reflexión sobre la praxis docente.",
     keywords: [
-      "Práctica pedagógica",
       "Educación media",
       "Secuencia didáctica",
       "Laboratorio",
@@ -189,7 +193,12 @@ export const RESOURCES: RepositoryResource[] = [
     authors: "Carlos Andrés Lozano",
     abstract:
       "Objeto Virtual de Aprendizaje orientado al desarrollo de habilidades de búsqueda crítica, organización de fuentes digitales y resolución algorítmica de problemas cotidianos en entornos de educación a distancia.",
-    keywords: ["Pensamiento computacional", "Alfabetización informacional", "OVA", "HTML5"],
+    keywords: [
+      "Pensamiento computacional",
+      "Alfabetización informacional",
+      "Organización de fuentes digitales",
+      "Resolución algorítmica de problemas",
+    ],
     deweyCode: "000",
     classificationLabel: "000 - Ciencia de la computación, información y obras generales",
     publicationYear: "2025",
@@ -234,7 +243,13 @@ export const RESOURCES: RepositoryResource[] = [
     authors: "Martha Lucía Ramírez",
     abstract:
       "Recurso educativo abierto centrado en la dinámica hídrica, la biodiversidad y la conservación de ecosistemas altoandinos del departamento del Tolima, con simulaciones y análisis de casos territoriales.",
-    keywords: ["Ecología", "Cuencas hidrográficas", "Ciencias naturales", "Tolima", "OVA"],
+    keywords: [
+      "Ecología",
+      "Cuencas hidrográficas",
+      "Ciencias naturales",
+      "Ecosistemas altoandinos",
+      "Tolima",
+    ],
     deweyCode: "500",
     classificationLabel: "500 - Ciencias naturales y matemáticas",
     publicationYear: "2025",
@@ -280,7 +295,7 @@ export const RESOURCES: RepositoryResource[] = [
     abstract:
       "Informe sistematizado de práctica pedagógica desarrollado con estudiantes de grado quinto en Ibagué, centrado en círculos de lectura literaria y producción de relatos cortos a partir de la memoria barrial.",
     keywords: [
-      "Práctica pedagógica",
+      "Mediación lectora",
       "Lectura crítica",
       "Escritura creativa",
       "Básica primaria",
@@ -333,9 +348,9 @@ export const RESOURCES: RepositoryResource[] = [
     abstract:
       "Sistematización de experiencia pedagógica en educación inicial orientada al reconocimiento de emociones y la convivencia en el aula rural a través de rincones de juego simbólico y literatura infantil.",
     keywords: [
-      "Práctica pedagógica",
       "Educación infantil",
       "Juego simbólico",
+      "Desarrollo socioemocional",
       "Convivencia escolar",
       "Espinal",
     ],
@@ -385,10 +400,10 @@ export const RESOURCES: RepositoryResource[] = [
     abstract:
       "Portafolio web de práctica pedagógica en grado octavo en Honda (Tolima), que articula conceptos de proporcionalidad y estadística descriptiva con situaciones de medición y comercio local del río Magdalena.",
     keywords: [
-      "Práctica pedagógica",
       "Matemáticas",
       "Estadística descriptiva",
       "Resolución de problemas",
+      "Proporcionalidad",
       "Honda",
     ],
     cat: "Honda",

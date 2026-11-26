@@ -41,6 +41,25 @@ describe("Repositorio IDEAD — datos y filtros", () => {
     ]);
   });
 
+  it("mantiene solo descriptores temáticos en las palabras clave", () => {
+    const noTematicas = new Set([
+      "ova",
+      "idead",
+      "html",
+      "html5",
+      "pdf",
+      "enlace web",
+      "práctica pedagógica",
+    ]);
+
+    for (const resource of RESOURCES) {
+      expect(resource.keywords.length).toBeGreaterThanOrEqual(3);
+      for (const keyword of resource.keywords) {
+        expect(noTematicas.has(keyword.toLowerCase())).toBe(false);
+      }
+    }
+  });
+
   it("combina filtros de tipo, Dewey, CAT, formato, año, palabra clave y texto libre", () => {
     expect(filterResources(RESOURCES, { tipo: "OVA", dewey: "300" })).toHaveLength(1);
     expect(
