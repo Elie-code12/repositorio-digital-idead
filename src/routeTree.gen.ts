@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CatalogoRouteImport } from './routes/catalogo'
+import { Route as ConsultaIdRouteImport } from './routes/consulta.$id'
 import { Route as RecursoIdRouteImport } from './routes/recurso.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const CatalogoRoute = CatalogoRouteImport.update({
   path: '/catalogo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConsultaIdRoute = ConsultaIdRouteImport.update({
+  id: '/consulta/$id',
+  path: '/consulta/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RecursoIdRoute = RecursoIdRouteImport.update({
   id: '/recurso/$id',
   path: '/recurso/$id',
@@ -32,30 +38,34 @@ const RecursoIdRoute = RecursoIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/catalogo': typeof CatalogoRoute
+  '/consulta/$id': typeof ConsultaIdRoute
   '/recurso/$id': typeof RecursoIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/catalogo': typeof CatalogoRoute
+  '/consulta/$id': typeof ConsultaIdRoute
   '/recurso/$id': typeof RecursoIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/catalogo': typeof CatalogoRoute
+  '/consulta/$id': typeof ConsultaIdRoute
   '/recurso/$id': typeof RecursoIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/catalogo' | '/recurso/$id'
+  fullPaths: '/' | '/catalogo' | '/consulta/$id' | '/recurso/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/catalogo' | '/recurso/$id'
-  id: '__root__' | '/' | '/catalogo' | '/recurso/$id'
+  to: '/' | '/catalogo' | '/consulta/$id' | '/recurso/$id'
+  id: '__root__' | '/' | '/catalogo' | '/consulta/$id' | '/recurso/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CatalogoRoute: typeof CatalogoRoute
+  ConsultaIdRoute: typeof ConsultaIdRoute
   RecursoIdRoute: typeof RecursoIdRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CatalogoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/consulta/$id': {
+      id: '/consulta/$id'
+      path: '/consulta/$id'
+      fullPath: '/consulta/$id'
+      preLoaderRoute: typeof ConsultaIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/recurso/$id': {
       id: '/recurso/$id'
       path: '/recurso/$id'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CatalogoRoute: CatalogoRoute,
+  ConsultaIdRoute: ConsultaIdRoute,
   RecursoIdRoute: RecursoIdRoute,
 }
 export const routeTree = rootRouteImport

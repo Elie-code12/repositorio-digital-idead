@@ -1,3 +1,6 @@
+import investigationZip from "@/assets/ova-investigacion/investigacion.zip.asset.json";
+import preschoolPdf from "@/assets/ova-investigacion/didactica-preescolar.pdf.asset.json";
+
 export type ResourceType = "OVA" | "Práctica pedagógica";
 
 export type ResourceFormat = "HTML" | "PDF" | "Enlace web";
@@ -39,6 +42,12 @@ interface BaseResource {
   license: string;
   identifier: string;
   externalUrl?: string;
+  file?: {
+    kind: "html" | "pdf";
+    onlineUrl: string;
+    downloadUrl: string;
+    filename: string;
+  };
   relatedIds: string[];
   previewSections?: { heading: string; body: string }[];
 }
@@ -92,8 +101,7 @@ export const RESOURCES: RepositoryResource[] = [
     formats: ["Enlace web"],
     formatLabel: "Enlace web",
     formatSizeAccess: "Enlace web (Google Sites) · Acceso abierto en línea",
-    license:
-      "Creative Commons Reconocimiento - NoComercial - CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
+    license: "Creative Commons Reconocimiento - NoComercial - CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
     identifier: "UT-IDEAD-OVA-2026-001",
     externalUrl: "https://sites.google.com/ut.edu.co/ova-diana-roxana-navarro/introducci%C3%B3n",
     relatedIds: ["ut-idead-ova-2026-002", "ut-idead-pp-2026-001", "ut-idead-ova-2025-003"],
@@ -129,8 +137,7 @@ export const RESOURCES: RepositoryResource[] = [
     formats: ["Enlace web"],
     formatLabel: "Enlace web",
     formatSizeAccess: "Enlace web (Google Sites) · Acceso abierto en línea",
-    license:
-      "Creative Commons Reconocimiento - NoComercial - CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
+    license: "Creative Commons Reconocimiento - NoComercial - CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
     identifier: "UT-IDEAD-OVA-2026-002",
     externalUrl: "https://sites.google.com/ut.edu.co/inglesenmovimiento/home?authuser=0",
     relatedIds: ["ut-idead-ova-2026-001", "ut-idead-pp-2025-002"],
@@ -187,6 +194,92 @@ export const RESOURCES: RepositoryResource[] = [
     },
   },
   {
+    id: "ut-idead-ova-investigacion",
+    title: "Investigación — Objeto Virtual de Aprendizaje",
+    type: "OVA",
+    authors: "Autoría no indicada",
+    abstract:
+      "Objeto Virtual de Aprendizaje sobre los fundamentos de la investigación, su etimología, métodos, tipos y técnicas, con recursos gráficos y actividades de autoevaluación.",
+    keywords: [
+      "Metodología de la investigación",
+      "Método científico",
+      "Investigación cualitativa",
+      "Investigación cuantitativa",
+      "Recolección de datos",
+    ],
+    deweyCode: "000",
+    classificationLabel: "000 - Ciencia de la computación, información y obras generales",
+    publicationYear: "Sin fecha",
+    language: "Español",
+    formats: ["HTML"],
+    formatLabel: "HTML · ZIP descargable",
+    formatSizeAccess: "Paquete HTML (eXeLearning) · 5,5 MB (ZIP) · Consulta en línea y descarga",
+    license: "Permiso de publicación y descarga por confirmar",
+    identifier: "UT-IDEAD-OVA-INVESTIGACION",
+    relatedIds: ["ut-idead-ova-2025-003"],
+    file: {
+      kind: "html",
+      onlineUrl: "/ovas/investigacion/index.html",
+      downloadUrl: investigationZip.url,
+      filename: "ova-investigacion.zip",
+    },
+    pedagogicalDetails: {
+      learningObjective:
+        "Identificar a través del método, tipo y técnica las diferentes teorías sobre investigación.",
+      targetAudience: "Estudiantes que se inician en metodología de la investigación.",
+      contentDescription:
+        "Presentación, definición y etimología de la investigación; métodos, tipos y técnicas; actividades y bibliografía.",
+      usageGuidelines:
+        "Recorrer las secciones del menú y consultar los apoyos gráficos. Para la consulta sin internet, extraer el ZIP completo y abrir Investigación/index.html; las referencias externas requieren conexión.",
+      learningActivities:
+        "Preguntas de selección múltiple con retroalimentación y ejercicio de completar conceptos con comprobación de respuestas.",
+    },
+  },
+  {
+    id: "ut-idead-pp-didactica-preescolar",
+    title: "Informe Final de Práctica Pedagógica III: Didáctica en Edad Preescolar",
+    type: "Práctica pedagógica",
+    authors: "Autoría no indicada",
+    abstract:
+      "Documento simulado de referencia académica sobre exploración sensorial y literatura infantil como mediaciones para fortalecer el lenguaje oral en niños de 3 a 4 años, en un contexto urbano de Ibagué.",
+    keywords: [
+      "Educación infantil",
+      "Lenguaje oral",
+      "Exploración sensorial",
+      "Literatura infantil",
+      "Juego simbólico",
+    ],
+    cat: "Ibagué",
+    program: "Licenciatura en Educación Infantil",
+    classificationLabel: "CAT Ibagué · Licenciatura en Educación Infantil",
+    publicationYear: "Sin fecha",
+    language: "Español",
+    formats: ["PDF"],
+    formatLabel: "PDF",
+    formatSizeAccess: "Documento PDF · 239 kB · 3 páginas · Consulta en línea y descarga",
+    license: "Permiso de publicación y descarga por confirmar",
+    identifier: "UT-IDEAD-PP-DIDACTICA-PREESCOLAR",
+    relatedIds: ["ut-idead-pp-2025-003"],
+    file: {
+      kind: "pdf",
+      onlineUrl: preschoolPdf.url,
+      downloadUrl: preschoolPdf.url,
+      filename: "didactica-en-edad-preescolar.pdf",
+    },
+    pedagogicalDetails: {
+      practiceObjective:
+        "Fortalecer el lenguaje oral y la dimensión socioafectiva mediante exploración sensorial, literatura infantil y juego simbólico.",
+      populationAndContext:
+        "Niños y niñas de 3 a 4 años de un escenario urbano de atención a la primera infancia en Ibagué; documento simulado con institución y participantes sin identificar.",
+      experienceSummary:
+        "Secuencia de exploración con tesoros sonoros y lectura compartida, creación de títeres y socialización de cuentos con las familias.",
+      methodology:
+        "Tres momentos progresivos de exploración, creación y socialización, con observación diagnóstica, diario de campo y valoración cualitativa.",
+      resultsAndReflection:
+        "El informe simulado describe avances en fluidez oral y confianza mediante literatura infantil, juego simbólico y participación familiar, y propone mantener rincones de lectura y documentar las voces infantiles.",
+    },
+  },
+  {
     id: "ut-idead-ova-2025-003",
     title: "Pensamiento Computacional y Gestión de la Información Académica",
     type: "OVA",
@@ -206,10 +299,14 @@ export const RESOURCES: RepositoryResource[] = [
     formats: ["HTML"],
     formatLabel: "HTML",
     formatSizeAccess: "Paquete HTML5 (eXeLearning) · 18,4 MB · Acceso abierto",
-    license:
-      "Creative Commons Reconocimiento - NoComercial - CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
+    license: "Creative Commons Reconocimiento - NoComercial - CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
     identifier: "UT-IDEAD-OVA-2025-003",
-    relatedIds: ["ut-idead-ova-2026-001", "ut-idead-ova-2025-004", "ut-idead-pp-2024-004"],
+    relatedIds: [
+      "ut-idead-ova-2026-001",
+      "ut-idead-ova-2025-004",
+      "ut-idead-pp-2024-004",
+      "ut-idead-ova-investigacion",
+    ],
     previewSections: [
       {
         heading: "Unidad 1 · Descomposición y patrones",
@@ -289,7 +386,8 @@ export const RESOURCES: RepositoryResource[] = [
   },
   {
     id: "ut-idead-pp-2025-002",
-    title: "Mediación Lectora y Escritura Creativa en Básica Primaria — I. E. Normal Superior de Ibagué",
+    title:
+      "Mediación Lectora y Escritura Creativa en Básica Primaria — I. E. Normal Superior de Ibagué",
     type: "Práctica pedagógica",
     authors: "Laura Sofía Mendoza",
     abstract:
@@ -309,8 +407,7 @@ export const RESOURCES: RepositoryResource[] = [
     formats: ["PDF"],
     formatLabel: "PDF",
     formatSizeAccess: "Documento PDF · 3,8 MB · Acceso abierto",
-    license:
-      "Creative Commons Reconocimiento - NoComercial - CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
+    license: "Creative Commons Reconocimiento - NoComercial - CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
     identifier: "UT-IDEAD-PP-2025-002",
     relatedIds: ["ut-idead-ova-2026-002", "ut-idead-pp-2025-003"],
     previewSections: [
@@ -342,7 +439,8 @@ export const RESOURCES: RepositoryResource[] = [
   },
   {
     id: "ut-idead-pp-2025-003",
-    title: "Juego Simbólico y Desarrollo Socioemocional en Transición — Centro Educativo Rural Chicoral",
+    title:
+      "Juego Simbólico y Desarrollo Socioemocional en Transición — Centro Educativo Rural Chicoral",
     type: "Práctica pedagógica",
     authors: "Paola Andrea Ospina",
     abstract:
@@ -364,7 +462,11 @@ export const RESOURCES: RepositoryResource[] = [
     formatSizeAccess: "Documento PDF · 4,6 MB · Acceso abierto",
     license: "Creative Commons Reconocimiento - CompartirIgual 4.0 (CC BY-SA 4.0)",
     identifier: "UT-IDEAD-PP-2025-003",
-    relatedIds: ["ut-idead-pp-2025-002", "ut-idead-pp-2026-001"],
+    relatedIds: [
+      "ut-idead-pp-2025-002",
+      "ut-idead-pp-2026-001",
+      "ut-idead-pp-didactica-preescolar",
+    ],
     previewSections: [
       {
         heading: "Contexto institucional y familiar",

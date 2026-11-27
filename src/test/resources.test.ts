@@ -1,16 +1,11 @@
 import { describe, expect, it } from "vitest";
-import {
-  DEWEY_CLASSES,
-  RESOURCES,
-  filterResources,
-  getRelatedResources,
-} from "@/data/resources";
+import { DEWEY_CLASSES, RESOURCES, filterResources, getRelatedResources } from "@/data/resources";
 
 describe("Repositorio IDEAD — datos y filtros", () => {
-  it("incluye 8 recursos (4 OVA y 4 Prácticas Pedagógicas) encabezados por los 3 casos reales", () => {
-    expect(RESOURCES).toHaveLength(8);
-    expect(RESOURCES.filter((r) => r.type === "OVA")).toHaveLength(4);
-    expect(RESOURCES.filter((r) => r.type === "Práctica pedagógica")).toHaveLength(4);
+  it("conserva los 8 recursos e incorpora el OVA ZIP y la práctica PDF después de los 3 casos reales", () => {
+    expect(RESOURCES).toHaveLength(10);
+    expect(RESOURCES.filter((r) => r.type === "OVA")).toHaveLength(5);
+    expect(RESOURCES.filter((r) => r.type === "Práctica pedagógica")).toHaveLength(5);
 
     expect(RESOURCES[0]?.identifier).toBe("UT-IDEAD-OVA-2026-001");
     expect(RESOURCES[0]?.externalUrl).toBe(
@@ -69,7 +64,7 @@ describe("Repositorio IDEAD — datos y filtros", () => {
         anio: "2026",
       })[0]?.identifier,
     ).toBe("UT-IDEAD-PP-2026-001");
-    expect(filterResources(RESOURCES, { formato: "PDF" })).toHaveLength(2);
+    expect(filterResources(RESOURCES, { formato: "PDF" })).toHaveLength(3);
     expect(filterResources(RESOURCES, { tag: "Planadas" })[0]?.identifier).toBe(
       "UT-IDEAD-PP-2026-001",
     );
@@ -83,6 +78,24 @@ describe("Repositorio IDEAD — datos y filtros", () => {
       const related = getRelatedResources(resource);
       expect(related.length).toBeGreaterThan(0);
     }
+  });
+
+  it("ofrece consulta HTML y descarga ZIP del OVA de investigación", () => {
+    const resource = RESOURCES.find((item) => item.id === "ut-idead-ova-investigacion");
+    expect(resource?.file?.kind).toBe("html");
+    expect(resource?.file?.onlineUrl).toBe("/ovas/investigacion/index.html");
+    expect(resource?.file?.filename).toBe("ova-investigacion.zip");
+    expect(resource?.file?.downloadUrl).toMatch(/^\/__l5e\/assets-v1\/[^/]+\/investigacion\.zip$/);
+  });
+
+  it("ofrece el mismo PDF original para consulta y descarga de la práctica preescolar", () => {
+    const resource = RESOURCES.find((item) => item.id === "ut-idead-pp-didactica-preescolar");
+    expect(resource?.file?.kind).toBe("pdf");
+    expect(resource?.file?.filename).toBe("didactica-en-edad-preescolar.pdf");
+    expect(resource?.file?.onlineUrl).toMatch(
+      /^\/__l5e\/assets-v1\/[^/]+\/didactica-preescolar\.pdf$/,
+    );
+    expect(resource?.file?.downloadUrl).toBe(resource?.file?.onlineUrl);
   });
 
   it("mantiene las relaciones recíprocas: si A menciona a B, B menciona a A", () => {

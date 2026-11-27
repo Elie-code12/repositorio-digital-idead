@@ -3,6 +3,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ChevronRight, ExternalLink, FileText, Globe } from "lucide-react";
 import { getRelatedResources, getResourceById } from "@/data/resources";
 import { ResourcePreviewModal } from "@/components/ResourcePreviewModal";
+import { ResourceFileActions } from "@/components/ResourceFileActions";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -203,7 +204,9 @@ function RecursoDetailPage() {
 
         <aside className="min-w-0 [overflow-wrap:anywhere] lg:sticky lg:top-32 lg:col-span-4">
           <div className="rounded-lg border border-border bg-surface-subtle p-5 sm:p-6">
-            {resource.externalUrl ? (
+            {resource.file ? (
+              <ResourceFileActions resource={resource} />
+            ) : resource.externalUrl ? (
               <Button
                 asChild
                 className="h-auto min-h-11 w-full gap-2 whitespace-normal rounded-md bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-none hover:bg-primary-dark"
@@ -295,7 +298,7 @@ function RecursoDetailPage() {
         </aside>
       </div>
 
-      {!resource.externalUrl && (
+      {!resource.externalUrl && !resource.file && (
         <ResourcePreviewModal
           resource={resource}
           open={previewOpen}
