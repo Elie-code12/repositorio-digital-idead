@@ -146,20 +146,19 @@ function Index() {
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <ResourceCollection resources={recentResources} home>
-        <div className="flex min-w-0 flex-wrap items-baseline gap-x-5 gap-y-2">
           <h2 className="min-w-0 font-display text-xl font-bold text-foreground">
             Recursos recientes
           </h2>
+        </ResourceCollection>
+        <div className="mt-6 flex justify-center">
           <Link
             to="/catalogo"
             search={{}}
-            className="max-w-28 shrink-0 text-right text-sm font-semibold text-primary transition-colors hover:text-primary-dark sm:max-w-none"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-primary transition-colors hover:text-primary-dark"
           >
-            Ver catálogo completo
+            Ver catálogo
           </Link>
         </div>
-
-        </ResourceCollection>
       </section>
     </div>
   );
