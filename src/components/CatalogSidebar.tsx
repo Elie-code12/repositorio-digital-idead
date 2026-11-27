@@ -220,7 +220,7 @@ export function CatalogSidebar({
   return (
     <>
       <aside className="hidden min-w-0 lg:block lg:w-64 lg:shrink-0">
-        <div className="sticky top-32 max-h-[calc(100dvh-9rem)] overflow-y-auto rounded-lg border border-border bg-surface-subtle p-5">
+        <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-lg border border-border bg-surface-subtle p-5">
           <h2 className="mb-4 font-display text-sm font-bold text-foreground">Filtros</h2>
           <FilterForm filters={filters} onUpdate={onUpdate} idPrefix="desktop-filter" />
         </div>

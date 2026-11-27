@@ -197,7 +197,7 @@ function RecursoDetailPage() {
           </section>
         </div>
 
-        <aside className="min-w-0 [overflow-wrap:anywhere] lg:sticky lg:top-32 lg:col-span-4">
+        <aside className="min-w-0 [overflow-wrap:anywhere] lg:sticky lg:top-24 lg:col-span-4">
           <div className="rounded-lg border border-border bg-surface-subtle p-5 sm:p-6">
             {resource.file ? (
               <ResourceFileActions resource={resource} />

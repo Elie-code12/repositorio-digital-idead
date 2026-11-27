@@ -102,22 +102,22 @@ function Index() {
         </div>
       </section>
 
-      <section aria-label="Colecciones" className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+      <section aria-label="Colecciones" className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Link
             to="/catalogo"
             search={{ tipo: "OVA" }}
-            className="group flex flex-col justify-between rounded-lg border border-border bg-card p-6 transition-colors hover:border-accent-strong hover:bg-surface-subtle"
+            className="group flex flex-col justify-between rounded-lg border border-border bg-card p-4 transition-colors hover:border-accent-strong hover:bg-surface-subtle sm:p-5"
           >
             <div>
-              <h2 className="font-display text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+              <h2 className="font-display text-base font-bold text-foreground group-hover:text-primary transition-colors sm:text-lg">
                 Objetos Virtuales de Aprendizaje (OVA)
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                 Clasificados por las 10 clases principales de Dewey (000 a 900).
               </p>
             </div>
-            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-primary-dark">
+            <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-primary-dark">
               Explorar
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </span>
@@ -126,17 +126,17 @@ function Index() {
           <Link
             to="/catalogo"
             search={{ tipo: "Práctica pedagógica" }}
-            className="group flex flex-col justify-between rounded-lg border border-border bg-card p-6 transition-colors hover:border-accent-strong hover:bg-surface-subtle"
+            className="group flex flex-col justify-between rounded-lg border border-border bg-card p-4 transition-colors hover:border-accent-strong hover:bg-surface-subtle sm:p-5"
           >
             <div>
-              <h2 className="font-display text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+              <h2 className="font-display text-base font-bold text-foreground group-hover:text-primary transition-colors sm:text-lg">
                 Prácticas Pedagógicas
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                 Clasificadas por CAT y programas de pregrado del IDEAD.
               </p>
             </div>
-            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-primary-dark">
+            <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-primary-dark">
               Explorar
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </span>
