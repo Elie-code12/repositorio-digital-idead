@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Search } from "lucide-react";
 import { RESOURCES, type ResourceType } from "@/data/resources";
-import { ResourceCard } from "@/components/ResourceCard";
+import { ResourceCollection } from "@/components/ResourceCollection";
 import { HeroNetworkBackground } from "@/components/HeroNetworkBackground";
 import { Button } from "@/components/ui/button";
 
@@ -145,7 +145,8 @@ function Index() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="mb-6 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3 border-b border-border pb-3 sm:flex sm:justify-between sm:gap-4">
+        <ResourceCollection resources={recentResources} home>
+        <div className="flex min-w-0 flex-wrap items-baseline gap-x-5 gap-y-2">
           <h2 className="min-w-0 font-display text-xl font-bold text-foreground">
             Recursos recientes
           </h2>
@@ -158,11 +159,7 @@ function Index() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {recentResources.map((resource) => (
-            <ResourceCard key={resource.id} resource={resource} />
-          ))}
-        </div>
+        </ResourceCollection>
       </section>
     </div>
   );

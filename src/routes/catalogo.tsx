@@ -13,7 +13,7 @@ import {
   type ResourceType,
 } from "@/data/resources";
 import { CatalogSidebar } from "@/components/CatalogSidebar";
-import { ResourceCard } from "@/components/ResourceCard";
+import { ResourceCollection } from "@/components/ResourceCollection";
 import { Button } from "@/components/ui/button";
 
 function parseCatalogSearch(raw: Record<string, unknown>): CatalogFilters {
@@ -211,11 +211,9 @@ function CatalogoPage() {
           )}
 
           {filtered.length > 0 ? (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {filtered.map((resource) => (
-                <ResourceCard key={resource.id} resource={resource} />
-              ))}
-            </div>
+            <ResourceCollection resources={filtered}>
+              <span className="sr-only">Resultados del catálogo</span>
+            </ResourceCollection>
           ) : (
             <div className="rounded-lg border border-border bg-surface-subtle p-10 text-center">
               <p className="text-sm font-medium text-foreground">

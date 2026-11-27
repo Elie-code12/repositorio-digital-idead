@@ -14,3 +14,8 @@
 - [x] Confirmar licencia de ambos archivos: CC BY-NC-SA 4.0 (OVA) y CC BY-SA 4.0 (práctica).
 ## Vista previa visual
 - [x] Añadir a cada tarjeta una imagen real del recurso (captura de la página o primera página del PDF).
+
+## Imágenes y vistas de recursos
+- [x] Sustituir las capturas por las cinco imágenes adjuntas correspondientes.
+- [x] Compactar las tarjetas y añadir selector de tarjetas/lista en portada y catálogo.
+- [x] Verificar imágenes, cambio de vista, filtros y acceso a las fichas en escritorio y móvil.

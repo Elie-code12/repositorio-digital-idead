@@ -6,23 +6,26 @@ import { Button } from "@/components/ui/button";
 
 interface ResourceCardProps {
   resource: RepositoryResource;
+  view?: "cards" | "list";
 }
 
-export function ResourceCard({ resource }: ResourceCardProps) {
+export function ResourceCard({ resource, view = "cards" }: ResourceCardProps) {
   const isOva = resource.type === "OVA";
+  const isList = view === "list";
 
   return (
-    <article className="flex h-full min-w-0 flex-col justify-between rounded-lg border border-border bg-card p-5 [overflow-wrap:anywhere] transition-colors hover:border-accent-strong">
+    <article className={cn("min-w-0 overflow-hidden rounded-lg border border-border bg-card [overflow-wrap:anywhere] transition-colors hover:border-accent-strong", isList ? "grid grid-cols-[6rem_minmax(0,1fr)] items-start gap-3 p-3 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4" : "flex h-full flex-col")}>
       {resource.image && (
         <img
           src={resource.image.url}
           alt={resource.image.alt}
           loading="lazy"
           decoding="async"
-          className="-mx-5 -mt-5 mb-4 h-36 w-full rounded-t-lg object-cover object-top sm:h-40"
+          className={cn("aspect-video w-full object-cover", isList && "rounded-md")}
         />
       )}
-      <div className="space-y-3">
+      <div className={cn("flex min-w-0 flex-1 flex-col", !isList && "p-3")}>
+      <div className="space-y-2">
         <span
           className={cn(
             "inline-block rounded-full border px-2.5 py-0.5 text-xs font-semibold",
@@ -34,7 +37,7 @@ export function ResourceCard({ resource }: ResourceCardProps) {
           {resource.type}
         </span>
 
-        <h3 className="font-display text-base font-bold leading-snug text-foreground">
+        <h3 className="font-display text-sm font-bold leading-snug text-foreground">
           <Link
             to="/recurso/$id"
             params={{ id: resource.id }}
@@ -44,12 +47,13 @@ export function ResourceCard({ resource }: ResourceCardProps) {
           </Link>
         </h3>
 
-        <p className="text-sm text-muted-foreground">{resource.authors}</p>
+        <p className="text-xs text-muted-foreground">{resource.authors}</p>
 
         <p className="text-xs font-medium text-foreground/85">{resource.classificationLabel}</p>
       </div>
 
-      <div className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-border pt-3.5 sm:flex sm:justify-between">
+      <div className="mt-auto pt-3">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-t border-border pt-2">
         <span className="min-w-0 text-xs text-muted-foreground">{resource.formatLabel}</span>
         <Button
           asChild
@@ -61,6 +65,8 @@ export function ResourceCard({ resource }: ResourceCardProps) {
             Ficha
           </Link>
         </Button>
+      </div>
+      </div>
       </div>
     </article>
   );
