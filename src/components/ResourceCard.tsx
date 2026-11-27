@@ -1,3 +1,4 @@
+import { Eye } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import type { RepositoryResource } from "@/data/resources";
 import { cn } from "@/lib/utils";
@@ -44,10 +45,11 @@ export function ResourceCard({ resource }: ResourceCardProps) {
         <Button
           asChild
           variant="outline"
-          className="h-auto min-h-11 shrink-0 rounded-md border-primary px-3 py-1.5 text-xs font-semibold text-primary shadow-none hover:bg-primary hover:text-primary-foreground"
+          className="h-auto min-h-11 shrink-0 gap-1.5 rounded-full border border-primary px-4 py-1.5 text-xs font-semibold text-primary shadow-none hover:bg-primary hover:text-primary-foreground"
         >
           <Link to="/recurso/$id" params={{ id: resource.id }}>
-            Ver ficha
+            <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />
+            Ficha
           </Link>
         </Button>
       </div>

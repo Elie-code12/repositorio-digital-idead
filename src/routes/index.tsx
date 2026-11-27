@@ -60,48 +60,46 @@ function Index() {
             onSubmit={handleSubmit}
             role="search"
             aria-label="Búsqueda transversal en el repositorio"
-            className="mx-auto mt-8 max-w-3xl"
+            className="mx-auto mt-8 flex max-w-3xl flex-col gap-2 rounded-2xl border border-border bg-background p-2 shadow-xs sm:flex-row sm:items-center sm:rounded-full"
           >
-            <div className="flex flex-col gap-2 rounded-lg border border-border bg-background p-2 shadow-xs sm:flex-row sm:items-center">
-              <label htmlFor="home-search-type" className="sr-only">
-                Tipo de contenido
+            <label htmlFor="home-search-type" className="sr-only">
+              Tipo de contenido
+            </label>
+            <select
+              id="home-search-type"
+              value={selectedType}
+              onChange={(e) => setSelectedType(e.target.value as "Todos" | ResourceType)}
+              className="min-h-11 min-w-0 rounded-full border border-input bg-surface-subtle px-4 py-2.5 text-sm font-medium text-foreground focus:border-accent-strong focus:outline-none focus:ring-2 focus:ring-ring/30 sm:w-48 sm:shrink-0"
+            >
+              <option value="Todos">Todos</option>
+              <option value="OVA">OVA</option>
+              <option value="Práctica pedagógica">Práctica pedagógica</option>
+            </select>
+
+            <div className="relative min-w-0 flex-1">
+              <Search
+                aria-hidden="true"
+                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+              />
+              <label htmlFor="home-search-input" className="sr-only">
+                Buscar por título, autoría, palabras clave o descripción
               </label>
-              <select
-                id="home-search-type"
-                value={selectedType}
-                onChange={(e) => setSelectedType(e.target.value as "Todos" | ResourceType)}
-                className="min-h-11 min-w-0 rounded-md border border-input bg-surface-subtle px-3 py-2.5 text-sm font-medium text-foreground focus:border-accent-strong focus:outline-none focus:ring-2 focus:ring-ring/30 sm:w-48 sm:shrink-0"
-              >
-                <option value="Todos">Todos</option>
-                <option value="OVA">OVA</option>
-                <option value="Práctica pedagógica">Práctica pedagógica</option>
-              </select>
-
-              <div className="relative min-w-0 flex-1">
-                <Search
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-                />
-                <label htmlFor="home-search-input" className="sr-only">
-                  Buscar por título, autoría, palabras clave o descripción
-                </label>
-                <input
-                  id="home-search-input"
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Buscar por título, autoría, palabras clave o descripción..."
-                  className="min-h-11 w-full min-w-0 rounded-md bg-transparent py-2.5 pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
-                />
-              </div>
-
-              <Button
-                type="submit"
-                className="h-auto min-h-11 shrink-0 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-none hover:bg-primary-dark"
-              >
-                Buscar
-              </Button>
+              <input
+                id="home-search-input"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Buscar por título, autoría, palabras clave o descripción..."
+                className="min-h-11 w-full min-w-0 rounded-full bg-transparent py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+              />
             </div>
+
+            <Button
+              type="submit"
+              className="h-auto min-h-11 shrink-0 rounded-full border border-primary bg-transparent px-6 py-2.5 text-sm font-semibold text-primary shadow-none hover:bg-primary hover:text-primary-foreground"
+            >
+              Buscar
+            </Button>
           </form>
         </div>
       </section>

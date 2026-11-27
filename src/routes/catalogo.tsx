@@ -155,12 +155,12 @@ function CatalogoPage() {
               value={queryInput}
               onChange={(e) => setQueryInput(e.target.value)}
               placeholder="Buscar por título, autoría, palabras clave o descripción..."
-              className="min-h-11 w-full min-w-0 rounded-md border border-input bg-background py-2 pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent-strong focus:outline-none focus:ring-2 focus:ring-ring/30"
+              className="min-h-11 w-full min-w-0 rounded-full border border-input bg-background py-2 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent-strong focus:outline-none focus:ring-2 focus:ring-ring/30"
             />
           </div>
           <Button
             type="submit"
-            className="h-auto min-h-11 shrink-0 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-none hover:bg-primary-dark"
+            className="h-auto min-h-11 shrink-0 rounded-full border border-primary bg-transparent px-6 py-2 text-sm font-semibold text-primary shadow-none hover:bg-primary hover:text-primary-foreground"
           >
             Buscar
           </Button>
