@@ -109,4 +109,11 @@ describe("Repositorio IDEAD — datos y filtros", () => {
       }
     }
   });
+
+  it("asigna una imagen real de vista previa a cada recurso", () => {
+    for (const resource of RESOURCES) {
+      expect(resource.image?.url).toMatch(/^\/__l5e\/assets-v1\/[^/]+\/[^/]+\.png$/);
+      expect(resource.image?.alt.trim().length).toBeGreaterThan(0);
+    }
+  });
 });

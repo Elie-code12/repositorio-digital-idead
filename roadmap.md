@@ -12,3 +12,5 @@
 - [x] Confirmar alcance: únicamente los dos adjuntos, sin pantalla de futuras cargas.
 - [x] Confirmar autorías de ambos archivos: Ever Tique Giron y Hernan Perez Rodriguez.
 - [x] Confirmar licencia de ambos archivos: CC BY-NC-SA 4.0 (OVA) y CC BY-SA 4.0 (práctica).
+## Vista previa visual
+- [x] Añadir a cada tarjeta una imagen real del recurso (captura de la página o primera página del PDF).

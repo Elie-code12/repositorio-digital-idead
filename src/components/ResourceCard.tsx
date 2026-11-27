@@ -13,6 +13,15 @@ export function ResourceCard({ resource }: ResourceCardProps) {
 
   return (
     <article className="flex h-full min-w-0 flex-col justify-between rounded-lg border border-border bg-card p-5 [overflow-wrap:anywhere] transition-colors hover:border-accent-strong">
+      {resource.image && (
+        <img
+          src={resource.image.url}
+          alt={resource.image.alt}
+          loading="lazy"
+          decoding="async"
+          className="-mx-5 -mt-5 mb-4 h-36 w-full rounded-t-lg object-cover object-top sm:h-40"
+        />
+      )}
       <div className="space-y-3">
         <span
           className={cn(

@@ -1,5 +1,10 @@
 import investigationZip from "@/assets/ova-investigacion/investigacion.zip.asset.json";
 import preschoolPdf from "@/assets/ova-investigacion/didactica-preescolar.pdf.asset.json";
+import ovaCienciasSocialesImg from "@/assets/ova-ciencias-sociales.png.asset.json";
+import ovaInglesMovimientoImg from "@/assets/ova-ingles-movimiento.png.asset.json";
+import ppBilbaoIlusionImg from "@/assets/pp-bilbao-ilusion.png.asset.json";
+import ovaInvestigacionImg from "@/assets/ova-investigacion.png.asset.json";
+import ppDidacticaPagina1Img from "@/assets/pp-didactica-pagina1.png.asset.json";
 
 export type ResourceType = "OVA" | "Práctica pedagógica";
 
@@ -42,6 +47,7 @@ interface BaseResource {
   license: string;
   identifier: string;
   externalUrl?: string;
+  image?: { url: string; alt: string };
   file?: {
     kind: "html" | "pdf";
     onlineUrl: string;
@@ -103,6 +109,10 @@ export const RESOURCES: RepositoryResource[] = [
     license: "Creative Commons Reconocimiento - NoComercial - CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
     identifier: "UT-IDEAD-OVA-2026-001",
     externalUrl: "https://sites.google.com/ut.edu.co/ova-diana-roxana-navarro/introducci%C3%B3n",
+    image: {
+      url: ovaCienciasSocialesImg.url,
+      alt: "Captura de la página de introducción del objeto virtual de aprendizaje",
+    },
     relatedIds: ["ut-idead-ova-2026-002", "ut-idead-pp-2026-001", "ut-idead-ova-investigacion"],
     pedagogicalDetails: {
       learningObjective:
@@ -139,6 +149,10 @@ export const RESOURCES: RepositoryResource[] = [
     license: "Creative Commons Reconocimiento - NoComercial - CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
     identifier: "UT-IDEAD-OVA-2026-002",
     externalUrl: "https://sites.google.com/ut.edu.co/inglesenmovimiento/home?authuser=0",
+    image: {
+      url: ovaInglesMovimientoImg.url,
+      alt: "Captura de la portada del objeto virtual de aprendizaje de inglés",
+    },
     relatedIds: ["ut-idead-ova-2026-001", "ut-idead-pp-didactica-preescolar"],
     pedagogicalDetails: {
       learningObjective:
@@ -178,6 +192,10 @@ export const RESOURCES: RepositoryResource[] = [
     identifier: "UT-IDEAD-PP-2026-001",
     externalUrl:
       "https://practicaspedagogicasyady.netlify.app/html/institucion-educativa-bilbao-sede-ilusion",
+    image: {
+      url: ppBilbaoIlusionImg.url,
+      alt: "Captura del portafolio de práctica pedagógica de la Sede La Ilusión",
+    },
     relatedIds: ["ut-idead-ova-2026-001", "ut-idead-pp-didactica-preescolar", "ut-idead-ova-investigacion"],
     pedagogicalDetails: {
       practiceObjective:
@@ -215,6 +233,10 @@ export const RESOURCES: RepositoryResource[] = [
     formatSizeAccess: "Paquete HTML (eXeLearning) · 5,5 MB (ZIP) · Consulta en línea y descarga",
     license: "Creative Commons Reconocimiento - NoComercial - CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
     identifier: "UT-IDEAD-OVA-INVESTIGACION",
+    image: {
+      url: ovaInvestigacionImg.url,
+      alt: "Captura de la sección Presentación del objeto virtual de aprendizaje",
+    },
     relatedIds: ["ut-idead-ova-2026-001", "ut-idead-pp-2026-001"],
     file: {
       kind: "html",
@@ -258,6 +280,10 @@ export const RESOURCES: RepositoryResource[] = [
     formatSizeAccess: "Documento PDF · 239 kB · 3 páginas · Consulta en línea y descarga",
     license: "Creative Commons Reconocimiento - Compartir Igual 4.0 (CC BY-SA 4.0)",
     identifier: "UT-IDEAD-PP-DIDACTICA-PREESCOLAR",
+    image: {
+      url: ppDidacticaPagina1Img.url,
+      alt: "Primera página del informe de práctica pedagógica",
+    },
     relatedIds: ["ut-idead-pp-2026-001", "ut-idead-ova-2026-002"],
     file: {
       kind: "pdf",
