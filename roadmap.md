@@ -11,4 +11,4 @@
 - [x] Verificar navegación del OVA, lectura del PDF y descargas.
 - [x] Confirmar alcance: únicamente los dos adjuntos, sin pantalla de futuras cargas.
 - [x] Confirmar autorías de ambos archivos: Ever Tique Giron y Hernan Perez Rodriguez.
-- [ ] Confirmar licencia o permiso de publicación y descarga de ambos archivos.
+- [x] Confirmar licencia de ambos archivos: CC BY-NC-SA 4.0 (OVA) y CC BY-SA 4.0 (práctica).

@@ -214,7 +214,7 @@ export const RESOURCES: RepositoryResource[] = [
     formats: ["HTML"],
     formatLabel: "HTML · ZIP descargable",
     formatSizeAccess: "Paquete HTML (eXeLearning) · 5,5 MB (ZIP) · Consulta en línea y descarga",
-    license: "Permiso de publicación y descarga por confirmar",
+    license: "Creative Commons Reconocimiento - NoComercial - CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
     identifier: "UT-IDEAD-OVA-INVESTIGACION",
     relatedIds: ["ut-idead-ova-2025-003"],
     file: {
@@ -257,7 +257,7 @@ export const RESOURCES: RepositoryResource[] = [
     formats: ["PDF"],
     formatLabel: "PDF",
     formatSizeAccess: "Documento PDF · 239 kB · 3 páginas · Consulta en línea y descarga",
-    license: "Permiso de publicación y descarga por confirmar",
+    license: "Creative Commons Reconocimiento - Compartir Igual 4.0 (CC BY-SA 4.0)",
     identifier: "UT-IDEAD-PP-DIDACTICA-PREESCOLAR",
     relatedIds: ["ut-idead-pp-2025-003"],
     file: {
