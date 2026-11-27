@@ -1,8 +1,6 @@
-import { useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ChevronRight, ExternalLink, FileText, Globe } from "lucide-react";
+import { ChevronRight, ExternalLink } from "lucide-react";
 import { getRelatedResources, getResourceById } from "@/data/resources";
-import { ResourcePreviewModal } from "@/components/ResourcePreviewModal";
 import { ResourceFileActions } from "@/components/ResourceFileActions";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -41,13 +39,10 @@ export const Route = createFileRoute("/recurso/$id")({
 
 function RecursoDetailPage() {
   const { resource } = Route.useLoaderData();
-  const [previewOpen, setPreviewOpen] = useState(false);
 
   const relatedResources = getRelatedResources(resource);
   const isOva = resource.type === "OVA";
-  const isPdfOnly = resource.formats.includes("PDF") && !resource.externalUrl;
-  const actionLabel =
-    isPdfOnly || resource.formats.includes("PDF") ? "Ver / Descargar PDF" : "Ver recurso";
+  const actionLabel = resource.formats.includes("PDF") ? "Ver / Descargar PDF" : "Ver recurso";
 
   const pedagogicalRows =
     resource.type === "OVA"
@@ -216,20 +211,7 @@ function RecursoDetailPage() {
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
               </Button>
-            ) : (
-              <Button
-                type="button"
-                onClick={() => setPreviewOpen(true)}
-                className="h-auto min-h-11 w-full gap-2 whitespace-normal rounded-md bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-none hover:bg-primary-dark"
-              >
-                {resource.formats.includes("PDF") ? (
-                  <FileText className="h-4 w-4" aria-hidden="true" />
-                ) : (
-                  <Globe className="h-4 w-4" aria-hidden="true" />
-                )}
-                <span>{actionLabel}</span>
-              </Button>
-            )}
+            ) : null}
 
             <dl className="mt-6 space-y-4 border-t border-border pt-5 text-sm">
               <div>
@@ -297,14 +279,6 @@ function RecursoDetailPage() {
           </div>
         </aside>
       </div>
-
-      {!resource.externalUrl && !resource.file && (
-        <ResourcePreviewModal
-          resource={resource}
-          open={previewOpen}
-          onOpenChange={setPreviewOpen}
-        />
-      )}
     </div>
   );
 }

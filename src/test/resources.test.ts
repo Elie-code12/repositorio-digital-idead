@@ -2,10 +2,14 @@ import { describe, expect, it } from "vitest";
 import { DEWEY_CLASSES, RESOURCES, filterResources, getRelatedResources } from "@/data/resources";
 
 describe("Repositorio IDEAD — datos y filtros", () => {
-  it("conserva los 8 recursos e incorpora el OVA ZIP y la práctica PDF después de los 3 casos reales", () => {
-    expect(RESOURCES).toHaveLength(10);
-    expect(RESOURCES.filter((r) => r.type === "OVA")).toHaveLength(5);
-    expect(RESOURCES.filter((r) => r.type === "Práctica pedagógica")).toHaveLength(5);
+  it("incluye únicamente los 5 recursos con enlace o archivo real entregado", () => {
+    expect(RESOURCES).toHaveLength(5);
+    expect(RESOURCES.filter((r) => r.type === "OVA")).toHaveLength(3);
+    expect(RESOURCES.filter((r) => r.type === "Práctica pedagógica")).toHaveLength(2);
+
+    for (const resource of RESOURCES) {
+      expect(Boolean(resource.externalUrl || resource.file)).toBe(true);
+    }
 
     expect(RESOURCES[0]?.identifier).toBe("UT-IDEAD-OVA-2026-001");
     expect(RESOURCES[0]?.externalUrl).toBe(
@@ -64,7 +68,7 @@ describe("Repositorio IDEAD — datos y filtros", () => {
         anio: "2026",
       })[0]?.identifier,
     ).toBe("UT-IDEAD-PP-2026-001");
-    expect(filterResources(RESOURCES, { formato: "PDF" })).toHaveLength(3);
+    expect(filterResources(RESOURCES, { formato: "PDF" })).toHaveLength(1);
     expect(filterResources(RESOURCES, { tag: "Planadas" })[0]?.identifier).toBe(
       "UT-IDEAD-PP-2026-001",
     );

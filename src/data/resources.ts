@@ -49,7 +49,6 @@ interface BaseResource {
     filename: string;
   };
   relatedIds: string[];
-  previewSections?: { heading: string; body: string }[];
 }
 
 export interface OvaResource extends BaseResource {
@@ -104,7 +103,7 @@ export const RESOURCES: RepositoryResource[] = [
     license: "Creative Commons Reconocimiento - NoComercial - CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
     identifier: "UT-IDEAD-OVA-2026-001",
     externalUrl: "https://sites.google.com/ut.edu.co/ova-diana-roxana-navarro/introducci%C3%B3n",
-    relatedIds: ["ut-idead-ova-2026-002", "ut-idead-pp-2026-001", "ut-idead-ova-2025-003"],
+    relatedIds: ["ut-idead-ova-2026-002", "ut-idead-pp-2026-001", "ut-idead-ova-investigacion"],
     pedagogicalDetails: {
       learningObjective:
         "Comprender los fundamentos conceptuales del área de Ciencias Sociales mediante actividades mediadas por TIC.",
@@ -140,7 +139,7 @@ export const RESOURCES: RepositoryResource[] = [
     license: "Creative Commons Reconocimiento - NoComercial - CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
     identifier: "UT-IDEAD-OVA-2026-002",
     externalUrl: "https://sites.google.com/ut.edu.co/inglesenmovimiento/home?authuser=0",
-    relatedIds: ["ut-idead-ova-2026-001", "ut-idead-pp-2025-002"],
+    relatedIds: ["ut-idead-ova-2026-001", "ut-idead-pp-didactica-preescolar"],
     pedagogicalDetails: {
       learningObjective:
         "Desarrollar habilidades de comprensión y expresión en inglés mediante estrategias didácticas dinámicas e interactivas.",
@@ -179,7 +178,7 @@ export const RESOURCES: RepositoryResource[] = [
     identifier: "UT-IDEAD-PP-2026-001",
     externalUrl:
       "https://practicaspedagogicasyady.netlify.app/html/institucion-educativa-bilbao-sede-ilusion",
-    relatedIds: ["ut-idead-ova-2025-004", "ut-idead-ova-2026-001", "ut-idead-pp-2025-003"],
+    relatedIds: ["ut-idead-ova-2026-001", "ut-idead-pp-didactica-preescolar", "ut-idead-ova-investigacion"],
     pedagogicalDetails: {
       practiceObjective:
         "Fortalecer los procesos de enseñanza y aprendizaje en educación media mediante secuencias didácticas estructuradas, prácticas de laboratorio y formación en competencias ciudadanas en contexto rural.",
@@ -216,7 +215,7 @@ export const RESOURCES: RepositoryResource[] = [
     formatSizeAccess: "Paquete HTML (eXeLearning) · 5,5 MB (ZIP) · Consulta en línea y descarga",
     license: "Creative Commons Reconocimiento - NoComercial - CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
     identifier: "UT-IDEAD-OVA-INVESTIGACION",
-    relatedIds: ["ut-idead-ova-2025-003"],
+    relatedIds: ["ut-idead-ova-2026-001", "ut-idead-pp-2026-001"],
     file: {
       kind: "html",
       onlineUrl: "/ovas/investigacion/index.html",
@@ -259,7 +258,7 @@ export const RESOURCES: RepositoryResource[] = [
     formatSizeAccess: "Documento PDF · 239 kB · 3 páginas · Consulta en línea y descarga",
     license: "Creative Commons Reconocimiento - Compartir Igual 4.0 (CC BY-SA 4.0)",
     identifier: "UT-IDEAD-PP-DIDACTICA-PREESCOLAR",
-    relatedIds: ["ut-idead-pp-2025-003"],
+    relatedIds: ["ut-idead-pp-2026-001", "ut-idead-ova-2026-002"],
     file: {
       kind: "pdf",
       onlineUrl: preschoolPdf.url,
@@ -277,273 +276,6 @@ export const RESOURCES: RepositoryResource[] = [
         "Tres momentos progresivos de exploración, creación y socialización, con observación diagnóstica, diario de campo y valoración cualitativa.",
       resultsAndReflection:
         "El informe simulado describe avances en fluidez oral y confianza mediante literatura infantil, juego simbólico y participación familiar, y propone mantener rincones de lectura y documentar las voces infantiles.",
-    },
-  },
-  {
-    id: "ut-idead-ova-2025-003",
-    title: "Pensamiento Computacional y Gestión de la Información Académica",
-    type: "OVA",
-    authors: "Carlos Andrés Lozano",
-    abstract:
-      "Objeto Virtual de Aprendizaje orientado al desarrollo de habilidades de búsqueda crítica, organización de fuentes digitales y resolución algorítmica de problemas cotidianos en entornos de educación a distancia.",
-    keywords: [
-      "Pensamiento computacional",
-      "Alfabetización informacional",
-      "Organización de fuentes digitales",
-      "Resolución algorítmica de problemas",
-    ],
-    deweyCode: "000",
-    classificationLabel: "000 - Ciencia de la computación, información y obras generales",
-    publicationYear: "2025",
-    language: "Español",
-    formats: ["HTML"],
-    formatLabel: "HTML",
-    formatSizeAccess: "Paquete HTML5 (eXeLearning) · 18,4 MB · Acceso abierto",
-    license: "Creative Commons Reconocimiento - NoComercial - CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
-    identifier: "UT-IDEAD-OVA-2025-003",
-    relatedIds: [
-      "ut-idead-ova-2026-001",
-      "ut-idead-ova-2025-004",
-      "ut-idead-pp-2024-004",
-      "ut-idead-ova-investigacion",
-    ],
-    previewSections: [
-      {
-        heading: "Unidad 1 · Descomposición y patrones",
-        body: "Introducción interactiva a la descomposición de problemas en pasos verificables y reconocimiento de patrones en fuentes académicas.",
-      },
-      {
-        heading: "Unidad 2 · Búsqueda y curaduría digital",
-        body: "Criterios de evaluación de fuentes abiertas, operadores de búsqueda y citación estructurada.",
-      },
-      {
-        heading: "Autoevaluación interactiva",
-        body: "Banco de 8 casos prácticos con retroalimentación inmediata sobre algoritmos básicos y gestión documental.",
-      },
-    ],
-    pedagogicalDetails: {
-      learningObjective:
-        "Aplicar principios del pensamiento computacional y criterios de curaduría informacional en la elaboración de trabajos académicos universitarios.",
-      targetAudience: "Estudiantes de primeros semestres de programas a distancia del IDEAD.",
-      contentDescription:
-        "Tres unidades modulares con infografías navegables, ejemplos resueltos paso a paso y guía rápida de validación de fuentes.",
-      usageGuidelines:
-        "Revisar cada unidad en orden progresivo y completar los ejercicios de verificación antes de avanzar al siguiente módulo.",
-      learningActivities:
-        "Diagramación de algoritmos cotidianos, matriz comparativa de fuentes académicas y cuestionario autoevaluable.",
-    },
-  },
-  {
-    id: "ut-idead-ova-2025-004",
-    title: "Ecología de Cuencas Altoandinas del Tolima — Módulo Interactivo",
-    type: "OVA",
-    authors: "Martha Lucía Ramírez",
-    abstract:
-      "Recurso educativo abierto centrado en la dinámica hídrica, la biodiversidad y la conservación de ecosistemas altoandinos del departamento del Tolima, con simulaciones y análisis de casos territoriales.",
-    keywords: [
-      "Ecología",
-      "Cuencas hidrográficas",
-      "Ciencias naturales",
-      "Ecosistemas altoandinos",
-      "Tolima",
-    ],
-    deweyCode: "500",
-    classificationLabel: "500 - Ciencias naturales y matemáticas",
-    publicationYear: "2025",
-    language: "Español",
-    formats: ["HTML", "Enlace web"],
-    formatLabel: "HTML / Enlace web",
-    formatSizeAccess: "HTML interactivo · 24,2 MB · Acceso abierto en línea",
-    license: "Creative Commons Reconocimiento - CompartirIgual 4.0 (CC BY-SA 4.0)",
-    identifier: "UT-IDEAD-OVA-2025-004",
-    relatedIds: ["ut-idead-pp-2026-001", "ut-idead-pp-2024-004", "ut-idead-ova-2025-003"],
-    previewSections: [
-      {
-        heading: "Mapa conceptual de cuencas del Tolima",
-        body: "Recorrido por los pisos térmicos y zonas de recarga hídrica en las cuencas de los ríos Combeima y Saldaña.",
-      },
-      {
-        heading: "Simulador de balance hídrico",
-        body: "Variables de cobertura vegetal, precipitación y uso del suelo con lectura de indicadores ambientales.",
-      },
-      {
-        heading: "Estudio de caso territorial",
-        body: "Análisis guiado de acciones comunitarias de protección de nacimientos y corredores biológicos.",
-      },
-    ],
-    pedagogicalDetails: {
-      learningObjective:
-        "Analizar las relaciones ecológicas y los factores de conservación de las cuencas altoandinas del Tolima a partir de modelos interactivos.",
-      targetAudience:
-        "Estudiantes de Licenciatura en Ciencias Naturales y Educación Ambiental del IDEAD.",
-      contentDescription:
-        "Cartografía temática, glosario ilustrado de ecosistemas de montaña, estudio de caso regional y taller de análisis ambiental.",
-      usageGuidelines:
-        "Explorar el módulo territorial en sesiones autónomas o tutorías grupales y contrastar los datos con el contexto local del estudiante.",
-      learningActivities:
-        "Interpretación de perfiles altitudinales, resolución de situaciones problema sobre recurso hídrico y síntesis reflexiva.",
-    },
-  },
-  {
-    id: "ut-idead-pp-2025-002",
-    title:
-      "Mediación Lectora y Escritura Creativa en Básica Primaria — I. E. Normal Superior de Ibagué",
-    type: "Práctica pedagógica",
-    authors: "Laura Sofía Mendoza",
-    abstract:
-      "Informe sistematizado de práctica pedagógica desarrollado con estudiantes de grado quinto en Ibagué, centrado en círculos de lectura literaria y producción de relatos cortos a partir de la memoria barrial.",
-    keywords: [
-      "Mediación lectora",
-      "Lectura crítica",
-      "Escritura creativa",
-      "Básica primaria",
-      "Ibagué",
-    ],
-    cat: "Ibagué",
-    program: "Licenciatura en Literatura y Lengua Castellana",
-    classificationLabel: "CAT Ibagué · Licenciatura en Literatura y Lengua Castellana",
-    publicationYear: "2025",
-    language: "Español",
-    formats: ["PDF"],
-    formatLabel: "PDF",
-    formatSizeAccess: "Documento PDF · 3,8 MB · Acceso abierto",
-    license: "Creative Commons Reconocimiento - NoComercial - CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
-    identifier: "UT-IDEAD-PP-2025-002",
-    relatedIds: ["ut-idead-ova-2026-002", "ut-idead-pp-2025-003"],
-    previewSections: [
-      {
-        heading: "Capítulo 1 · Caracterización del aula",
-        body: "Diagnóstico lector inicial en grado 5° y acuerdos de trabajo con la docente titular de la sede primaria.",
-      },
-      {
-        heading: "Capítulo 2 · Talleres de escritura narrativa",
-        body: "Seis talleres basados en relatos orales familiares, lectura en voz alta y revisión entre pares.",
-      },
-      {
-        heading: "Capítulo 3 · Evidencias y balance pedagógico",
-        body: "Antología de textos estudiantiles y análisis del avance en coherencia textual y participación oral.",
-      },
-    ],
-    pedagogicalDetails: {
-      practiceObjective:
-        "Fortalecer la comprensión lectora inferencial y la producción narrativa en básica primaria mediante talleres de mediación literaria.",
-      populationAndContext:
-        "Treinta y dos estudiantes de grado 5° de básica primaria en la Institución Educativa Escuela Normal Superior de Ibagué, zona urbana.",
-      experienceSummary:
-        "Diseño e implementación de seis talleres de lectura compartida y escritura creativa vinculados con historias del entorno familiar y escolar.",
-      methodology:
-        "Taller literario participativo en tres momentos (prelectura dialógica, escritura por borradores y socialización en círculo de palabra) con seguimiento en diario de campo.",
-      resultsAndReflection:
-        "Mayor disposición hacia la lectura autónoma y mejora progresiva en la estructuración de párrafos narrativos, evidenciando el valor de vincular la escritura escolar con la experiencia cotidiana.",
-    },
-  },
-  {
-    id: "ut-idead-pp-2025-003",
-    title:
-      "Juego Simbólico y Desarrollo Socioemocional en Transición — Centro Educativo Rural Chicoral",
-    type: "Práctica pedagógica",
-    authors: "Paola Andrea Ospina",
-    abstract:
-      "Sistematización de experiencia pedagógica en educación inicial orientada al reconocimiento de emociones y la convivencia en el aula rural a través de rincones de juego simbólico y literatura infantil.",
-    keywords: [
-      "Educación infantil",
-      "Juego simbólico",
-      "Desarrollo socioemocional",
-      "Convivencia escolar",
-      "Espinal",
-    ],
-    cat: "Espinal",
-    program: "Licenciatura en Educación Infantil",
-    classificationLabel: "CAT Espinal · Licenciatura en Educación Infantil",
-    publicationYear: "2025",
-    language: "Español",
-    formats: ["PDF"],
-    formatLabel: "PDF",
-    formatSizeAccess: "Documento PDF · 4,6 MB · Acceso abierto",
-    license: "Creative Commons Reconocimiento - CompartirIgual 4.0 (CC BY-SA 4.0)",
-    identifier: "UT-IDEAD-PP-2025-003",
-    relatedIds: [
-      "ut-idead-pp-2025-002",
-      "ut-idead-pp-2026-001",
-      "ut-idead-pp-didactica-preescolar",
-    ],
-    previewSections: [
-      {
-        heading: "Contexto institucional y familiar",
-        body: "Descripción del aula multigrado en Chicoral (El Espinal) y articulación con familias acompañantes.",
-      },
-      {
-        heading: "Diseño de rincones de juego",
-        body: "Guía de ambientación con materiales reciclables y mediación docente durante el juego de roles.",
-      },
-      {
-        heading: "Registro de observación y cierre",
-        body: "Matriz de seguimiento socioemocional y reflexiones sobre la escucha activa en primera infancia.",
-      },
-    ],
-    pedagogicalDetails: {
-      practiceObjective:
-        "Promover la expresión emocional, el turno conversacional y la resolución pacífica de desacuerdos en niños y niñas de grado transición.",
-      populationAndContext:
-        "Dieciocho estudiantes de grado transición del Centro Educativo Rural Chicoral, municipio de El Espinal, Tolima.",
-      experienceSummary:
-        "Adecuación de cuatro rincones pedagógicos con material del medio y desarrollo de doce jornadas de juego guiado y lectura de álbum ilustrado.",
-      methodology:
-        "Pedagogía por rincones de juego simbólico, observación sistemática con rejillas cualitativas y encuentros breves de retroalimentación con familias.",
-      resultsAndReflection:
-        "Reducción de conflictos en el juego libre y ampliación del vocabulario emocional en los niños, reafirmando el juego como mediación central en la educación infantil rural.",
-    },
-  },
-  {
-    id: "ut-idead-pp-2024-004",
-    title: "Resolución de Problemas Matemáticos en Contexto Fluvial — I. E. Alfonso Palacio Rudas",
-    type: "Práctica pedagógica",
-    authors: "Julián Esteban Quintero",
-    abstract:
-      "Portafolio web de práctica pedagógica en grado octavo en Honda (Tolima), que articula conceptos de proporcionalidad y estadística descriptiva con situaciones de medición y comercio local del río Magdalena.",
-    keywords: [
-      "Matemáticas",
-      "Estadística descriptiva",
-      "Resolución de problemas",
-      "Proporcionalidad",
-      "Honda",
-    ],
-    cat: "Honda",
-    program: "Licenciatura en Matemáticas",
-    classificationLabel: "CAT Honda · Licenciatura en Matemáticas",
-    publicationYear: "2024",
-    language: "Español",
-    formats: ["HTML"],
-    formatLabel: "HTML",
-    formatSizeAccess: "Portafolio HTML · 11,5 MB · Acceso abierto",
-    license: "Creative Commons Reconocimiento - CompartirIgual 4.0 (CC BY-SA 4.0)",
-    identifier: "UT-IDEAD-PP-2024-004",
-    relatedIds: ["ut-idead-ova-2025-004", "ut-idead-ova-2025-003"],
-    previewSections: [
-      {
-        heading: "Secuencia didáctica contextualizada",
-        body: "Situaciones problema construidas a partir de registros de pesca artesanal, medidas de volumen y variaciones del caudal.",
-      },
-      {
-        heading: "Guías de trabajo en equipo",
-        body: "Cuatro guías progresivas de proporcionalidad directa, tablas de frecuencia y representación gráfica.",
-      },
-      {
-        heading: "Reflexión sobre el aprendizaje",
-        body: "Análisis comparativo de producciones estudiantiles y estrategias de acompañamiento en aula.",
-      },
-    ],
-    pedagogicalDetails: {
-      practiceObjective:
-        "Desarrollar la capacidad de modelación y resolución de problemas de proporcionalidad y estadística en estudiantes de educación básica secundaria.",
-      populationAndContext:
-        "Veintiocho estudiantes de grado 8° de la Institución Educativa Alfonso Palacio Rudas, municipio de Honda, Tolima.",
-      experienceSummary:
-        "Implementación de una unidad didáctica contextualizada en actividades económicas y geográficas del municipio de Honda, con registro digital de evidencias.",
-      methodology:
-        "Aprendizaje basado en problemas situados, trabajo colaborativo en pequeños grupos, socialización de procedimientos y evaluación formativa por rúbrica.",
-      resultsAndReflection:
-        "Los estudiantes lograron traducir situaciones locales a representaciones tabulares y gráficas con mayor precisión, fortaleciendo el sentido práctico del razonamiento matemático.",
     },
   },
 ];
