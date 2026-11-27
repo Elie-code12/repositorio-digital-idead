@@ -10,4 +10,5 @@
 - [x] Habilitar consulta en línea y descarga de ambos originales para uso sin internet.
 - [x] Verificar navegación del OVA, lectura del PDF y descargas.
 - [x] Confirmar alcance: únicamente los dos adjuntos, sin pantalla de futuras cargas.
-- [ ] Confirmar autorías y permisos de ambos archivos: pendiente de las respuestas del usuario.
+- [x] Confirmar autorías de ambos archivos: Ever Tique Giron y Hernan Perez Rodriguez.
+- [ ] Confirmar licencia o permiso de publicación y descarga de ambos archivos.

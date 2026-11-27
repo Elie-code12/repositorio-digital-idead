@@ -239,7 +239,7 @@ export const RESOURCES: RepositoryResource[] = [
     id: "ut-idead-pp-didactica-preescolar",
     title: "Informe Final de Práctica Pedagógica III: Didáctica en Edad Preescolar",
     type: "Práctica pedagógica",
-    authors: "Autoría no indicada",
+    authors: "Hernan Perez Rodriguez",
     abstract:
       "Documento simulado de referencia académica sobre exploración sensorial y literatura infantil como mediaciones para fortalecer el lenguaje oral en niños de 3 a 4 años, en un contexto urbano de Ibagué.",
     keywords: [
