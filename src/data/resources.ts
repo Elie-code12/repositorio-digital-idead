@@ -96,7 +96,7 @@ export const RESOURCES: RepositoryResource[] = [
       "Creative Commons Reconocimiento - NoComercial - CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
     identifier: "UT-IDEAD-OVA-2026-001",
     externalUrl: "https://sites.google.com/ut.edu.co/ova-diana-roxana-navarro/introducci%C3%B3n",
-    relatedIds: ["ut-idead-ova-2026-002", "ut-idead-pp-2026-001"],
+    relatedIds: ["ut-idead-ova-2026-002", "ut-idead-pp-2026-001", "ut-idead-ova-2025-003"],
     pedagogicalDetails: {
       learningObjective:
         "Comprender los fundamentos conceptuales del área de Ciencias Sociales mediante actividades mediadas por TIC.",
@@ -172,7 +172,7 @@ export const RESOURCES: RepositoryResource[] = [
     identifier: "UT-IDEAD-PP-2026-001",
     externalUrl:
       "https://practicaspedagogicasyady.netlify.app/html/institucion-educativa-bilbao-sede-ilusion",
-    relatedIds: ["ut-idead-ova-2025-004", "ut-idead-ova-2026-001"],
+    relatedIds: ["ut-idead-ova-2025-004", "ut-idead-ova-2026-001", "ut-idead-pp-2025-003"],
     pedagogicalDetails: {
       practiceObjective:
         "Fortalecer los procesos de enseñanza y aprendizaje en educación media mediante secuencias didácticas estructuradas, prácticas de laboratorio y formación en competencias ciudadanas en contexto rural.",
@@ -209,7 +209,7 @@ export const RESOURCES: RepositoryResource[] = [
     license:
       "Creative Commons Reconocimiento - NoComercial - CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
     identifier: "UT-IDEAD-OVA-2025-003",
-    relatedIds: ["ut-idead-ova-2026-001", "ut-idead-ova-2025-004"],
+    relatedIds: ["ut-idead-ova-2026-001", "ut-idead-ova-2025-004", "ut-idead-pp-2024-004"],
     previewSections: [
       {
         heading: "Unidad 1 · Descomposición y patrones",
@@ -259,7 +259,7 @@ export const RESOURCES: RepositoryResource[] = [
     formatSizeAccess: "HTML interactivo · 24,2 MB · Acceso abierto en línea",
     license: "Creative Commons Reconocimiento - CompartirIgual 4.0 (CC BY-SA 4.0)",
     identifier: "UT-IDEAD-OVA-2025-004",
-    relatedIds: ["ut-idead-pp-2026-001", "ut-idead-pp-2024-004"],
+    relatedIds: ["ut-idead-pp-2026-001", "ut-idead-pp-2024-004", "ut-idead-ova-2025-003"],
     previewSections: [
       {
         heading: "Mapa conceptual de cuencas del Tolima",

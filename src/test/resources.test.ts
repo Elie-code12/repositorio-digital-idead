@@ -84,4 +84,12 @@ describe("Repositorio IDEAD — datos y filtros", () => {
       expect(related.length).toBeGreaterThan(0);
     }
   });
+
+  it("mantiene las relaciones recíprocas: si A menciona a B, B menciona a A", () => {
+    for (const resource of RESOURCES) {
+      for (const related of getRelatedResources(resource)) {
+        expect(related.relatedIds).toContain(resource.id);
+      }
+    }
+  });
 });
