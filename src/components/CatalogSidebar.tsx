@@ -94,7 +94,7 @@ function FilterForm({
             htmlFor={`${idPrefix}-dewey`}
             className="block text-xs font-bold uppercase tracking-wide text-muted-foreground"
           >
-            Clase de Dewey (OVA)
+            Área de conocimiento (OVA)
           </label>
           <select
             id={`${idPrefix}-dewey`}
@@ -102,7 +102,7 @@ function FilterForm({
             onChange={(e) => onUpdate({ dewey: e.target.value || undefined })}
             className={selectClass}
           >
-            <option value="">Todas las clases (000 a 900)</option>
+            <option value="">Todas las áreas (000 a 900)</option>
             {DEWEY_CLASSES.map((cls) => (
               <option key={cls.code} value={cls.code}>
                 {cls.label}

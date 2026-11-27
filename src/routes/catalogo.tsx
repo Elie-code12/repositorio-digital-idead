@@ -60,7 +60,7 @@ export const Route = createFileRoute("/catalogo")({
       {
         property: "og:description",
         content:
-          "Consulta filtrable por tipo de contenido, clasificación Dewey, CAT, programa de pregrado, formato y año.",
+          "Consulta filtrable por tipo de contenido, área de conocimiento (Dewey), CAT, programa de pregrado, formato y año.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -109,7 +109,7 @@ function CatalogoPage() {
   if (filters.tipo) activeChips.push({ key: "tipo", label: `Tipo: ${filters.tipo}` });
   if (filters.dewey) {
     const deweyLabel = DEWEY_CLASSES.find((c) => c.code === filters.dewey)?.label ?? filters.dewey;
-    activeChips.push({ key: "dewey", label: `Dewey: ${deweyLabel}` });
+    activeChips.push({ key: "dewey", label: `Área: ${deweyLabel}` });
   }
   if (filters.cat) activeChips.push({ key: "cat", label: `CAT: ${filters.cat}` });
   if (filters.programa)
