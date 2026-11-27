@@ -60,7 +60,7 @@ function Index() {
             onSubmit={handleSubmit}
             role="search"
             aria-label="Búsqueda transversal en el repositorio"
-            className="mx-auto mt-8 flex max-w-3xl flex-col gap-2 rounded-2xl border border-border bg-background p-2 shadow-xs sm:flex-row sm:items-center sm:rounded-full"
+            className="mx-auto mt-8 flex max-w-3xl flex-col gap-2 sm:flex-row sm:items-center sm:gap-3"
           >
             <label htmlFor="home-search-type" className="sr-only">
               Tipo de contenido
@@ -69,14 +69,14 @@ function Index() {
               id="home-search-type"
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value as "Todos" | ResourceType)}
-              className="min-h-11 min-w-0 rounded-full border border-input bg-surface-subtle px-4 py-2.5 text-sm font-medium text-foreground focus:border-accent-strong focus:outline-none focus:ring-2 focus:ring-ring/30 sm:w-48 sm:shrink-0"
+              className="min-h-11 min-w-0 rounded-md bg-background px-4 py-2.5 text-sm font-medium text-foreground shadow-xs focus:outline-none focus:ring-2 focus:ring-ring/30 sm:w-48 sm:shrink-0"
             >
               <option value="Todos">Todos</option>
               <option value="OVA">OVA</option>
               <option value="Práctica pedagógica">Práctica pedagógica</option>
             </select>
 
-            <div className="flex min-w-0 flex-1 items-center gap-2">
+            <div className="flex min-w-0 flex-1 items-center gap-1 rounded-md bg-background shadow-xs focus-within:ring-2 focus-within:ring-ring/30">
               <label htmlFor="home-search-input" className="sr-only">
                 Buscar por título, autoría, palabras clave o descripción
               </label>
@@ -86,13 +86,14 @@ function Index() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Buscar por título, autoría, palabras clave o descripción..."
-                className="min-h-11 w-full min-w-0 rounded-full bg-transparent px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+                className="min-h-11 w-full min-w-0 rounded-md bg-transparent px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
               />
               <Button
                 type="submit"
+                variant="ghost"
                 size="icon"
                 aria-label="Buscar"
-                className="h-11 w-11 shrink-0 rounded-full border border-primary bg-transparent text-primary shadow-none hover:bg-primary hover:text-primary-foreground"
+                className="h-11 w-11 shrink-0 rounded-md text-primary hover:bg-primary/10 hover:text-primary-dark"
               >
                 <Search className="h-4 w-4" aria-hidden="true" />
               </Button>

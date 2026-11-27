@@ -139,27 +139,30 @@ function CatalogoPage() {
           onSubmit={handleSearchSubmit}
           role="search"
           aria-label="Buscar en el catálogo"
-          className="mt-4 flex max-w-2xl items-center gap-2 rounded-full border border-border bg-background p-1.5 shadow-xs focus-within:border-accent-strong focus-within:ring-2 focus-within:ring-ring/30"
+          className="mt-4 flex max-w-2xl items-center gap-2"
         >
           <label htmlFor="catalog-search-input" className="sr-only">
             Buscar en el catálogo
           </label>
-          <input
-            id="catalog-search-input"
-            type="search"
-            value={queryInput}
-            onChange={(e) => setQueryInput(e.target.value)}
-            placeholder="Buscar por título, autoría, palabras clave o descripción..."
-            className="min-h-11 w-full min-w-0 rounded-full bg-transparent px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
-          />
-          <Button
-            type="submit"
-            size="icon"
-            aria-label="Buscar"
-            className="h-11 w-11 shrink-0 rounded-full border border-primary bg-transparent text-primary shadow-none hover:bg-primary hover:text-primary-foreground"
-          >
-            <Search className="h-4 w-4" aria-hidden="true" />
-          </Button>
+          <div className="flex min-w-0 flex-1 items-center gap-1 rounded-md bg-surface-subtle shadow-xs focus-within:ring-2 focus-within:ring-ring/30">
+            <input
+              id="catalog-search-input"
+              type="search"
+              value={queryInput}
+              onChange={(e) => setQueryInput(e.target.value)}
+              placeholder="Buscar por título, autoría, palabras clave o descripción..."
+              className="min-h-11 w-full min-w-0 rounded-md bg-transparent px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+            />
+            <Button
+              type="submit"
+              variant="ghost"
+              size="icon"
+              aria-label="Buscar"
+              className="h-11 w-11 shrink-0 rounded-md text-primary hover:bg-primary/10 hover:text-primary-dark"
+            >
+              <Search className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          </div>
         </form>
       </div>
 

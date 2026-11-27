@@ -45,7 +45,7 @@ export function ResourceCard({ resource }: ResourceCardProps) {
         <Button
           asChild
           variant="outline"
-          className="h-auto min-h-11 shrink-0 gap-1.5 rounded-full border border-primary px-4 py-1.5 text-xs font-semibold text-primary shadow-none hover:bg-primary hover:text-primary-foreground"
+          className="h-8 shrink-0 gap-1.5 rounded-full border border-primary px-3 py-0 text-xs font-semibold text-primary shadow-none hover:bg-primary hover:text-primary-foreground"
         >
           <Link to="/recurso/$id" params={{ id: resource.id }}>
             <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />

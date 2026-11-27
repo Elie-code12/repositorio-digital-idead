@@ -93,13 +93,13 @@ export function PortalLayout({ children }: { children: ReactNode }) {
 
           <Button
             type="button"
-            variant="outline"
+            variant="ghost"
             size="icon"
             onClick={() => setMobileMenuOpen((open) => !open)}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-primary-nav"
             aria-label={mobileMenuOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
-            className="h-11 w-11 shrink-0 rounded-full border-border bg-background text-foreground shadow-none hover:border-accent-strong hover:bg-surface-subtle lg:hidden [&_svg]:size-5"
+            className="h-11 w-11 shrink-0 rounded-md text-foreground hover:bg-surface-subtle hover:text-primary-dark lg:hidden [&_svg]:size-5"
           >
             {mobileMenuOpen ? (
               <X aria-hidden="true" />
