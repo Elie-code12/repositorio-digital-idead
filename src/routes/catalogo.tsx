@@ -139,30 +139,26 @@ function CatalogoPage() {
           onSubmit={handleSearchSubmit}
           role="search"
           aria-label="Buscar en el catálogo"
-          className="mt-4 flex max-w-2xl flex-col gap-2 sm:flex-row"
+          className="mt-4 flex max-w-2xl items-center gap-2 rounded-full border border-border bg-background p-1.5 shadow-xs focus-within:border-accent-strong focus-within:ring-2 focus-within:ring-ring/30"
         >
-          <div className="relative min-w-0 flex-1">
-            <Search
-              aria-hidden="true"
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-            />
-            <label htmlFor="catalog-search-input" className="sr-only">
-              Buscar en el catálogo
-            </label>
-            <input
-              id="catalog-search-input"
-              type="search"
-              value={queryInput}
-              onChange={(e) => setQueryInput(e.target.value)}
-              placeholder="Buscar por título, autoría, palabras clave o descripción..."
-              className="min-h-11 w-full min-w-0 rounded-full border border-input bg-background py-2 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent-strong focus:outline-none focus:ring-2 focus:ring-ring/30"
-            />
-          </div>
+          <label htmlFor="catalog-search-input" className="sr-only">
+            Buscar en el catálogo
+          </label>
+          <input
+            id="catalog-search-input"
+            type="search"
+            value={queryInput}
+            onChange={(e) => setQueryInput(e.target.value)}
+            placeholder="Buscar por título, autoría, palabras clave o descripción..."
+            className="min-h-11 w-full min-w-0 rounded-full bg-transparent px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+          />
           <Button
             type="submit"
-            className="h-auto min-h-11 shrink-0 rounded-full border border-primary bg-transparent px-6 py-2 text-sm font-semibold text-primary shadow-none hover:bg-primary hover:text-primary-foreground"
+            size="icon"
+            aria-label="Buscar"
+            className="h-11 w-11 shrink-0 rounded-full border border-primary bg-transparent text-primary shadow-none hover:bg-primary hover:text-primary-foreground"
           >
-            Buscar
+            <Search className="h-4 w-4" aria-hidden="true" />
           </Button>
         </form>
       </div>

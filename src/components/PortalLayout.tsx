@@ -1,16 +1,32 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
+import { Menu, X } from "lucide-react";
 import utLogo from "@/assets/ut-logo.png.asset.json";
 import ideadLogo from "@/assets/idead-logo.png.asset.json";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 export function PortalLayout({ children }: { children: ReactNode }) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useRouterState({
     select: (state) => ({
       pathname: state.location.pathname,
       searchStr: state.location.searchStr,
     }),
   });
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname, location.searchStr]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
 
   const params = new URLSearchParams(location.searchStr);
   const activeTipo = params.get("tipo");
@@ -26,31 +42,39 @@ export function PortalLayout({ children }: { children: ReactNode }) {
         : "border-transparent text-foreground hover:text-primary-dark",
     );
 
+  const mobileNavLinkClass = (active: boolean) =>
+    cn(
+      "flex min-h-11 items-center rounded-md border-l-2 px-3 py-2 text-sm font-semibold transition-colors",
+      active
+        ? "border-primary bg-surface-subtle text-primary"
+        : "border-transparent text-foreground hover:bg-surface-subtle hover:text-primary-dark",
+    );
+
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-sm">
-        <div className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-y-2 px-4 py-3 sm:px-6 lg:flex lg:justify-between lg:gap-6 lg:px-8">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:px-6 lg:flex lg:justify-between lg:gap-6 lg:px-8">
           <Link
             to="/"
-            className="col-span-2 mx-auto grid w-full min-w-0 max-w-[29rem] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-5 lg:mx-0 lg:w-[29rem] lg:shrink-0"
+            className="grid w-full min-w-0 max-w-[20rem] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:max-w-[26rem] sm:gap-5 lg:w-[29rem] lg:shrink-0"
             aria-label="Inicio — Repositorio Digital del IDEAD, Universidad del Tolima"
           >
             <img
               src={utLogo.url}
               alt="Universidad del Tolima"
-              className="h-14 w-full min-w-0 object-contain sm:h-18 lg:h-20"
+              className="h-12 w-full min-w-0 object-contain sm:h-16 lg:h-20"
             />
-            <span aria-hidden="true" className="h-12 w-px shrink-0 bg-border sm:h-16" />
+            <span aria-hidden="true" className="h-10 w-px shrink-0 bg-border sm:h-14 lg:h-16" />
             <img
               src={ideadLogo.url}
               alt="IDEAD en los Territorios"
-              className="h-14 w-full min-w-0 object-contain sm:h-18 lg:h-20"
+              className="h-12 w-full min-w-0 object-contain sm:h-16 lg:h-20"
             />
           </Link>
 
           <nav
             aria-label="Navegación principal"
-            className="col-span-2 mx-auto grid min-w-0 grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-4 sm:gap-7 lg:mx-0 lg:shrink-0"
+            className="hidden items-center gap-7 lg:flex lg:shrink-0"
           >
             <Link to="/" className={navLinkClass(isHome)}>
               Inicio
@@ -66,7 +90,58 @@ export function PortalLayout({ children }: { children: ReactNode }) {
               Prácticas Pedagógicas
             </Link>
           </nav>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-primary-nav"
+            aria-label={mobileMenuOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
+            className="h-11 w-11 shrink-0 rounded-full border-border bg-background text-foreground shadow-none hover:border-accent-strong hover:bg-surface-subtle lg:hidden [&_svg]:size-5"
+          >
+            {mobileMenuOpen ? (
+              <X aria-hidden="true" />
+            ) : (
+              <Menu aria-hidden="true" />
+            )}
+          </Button>
         </div>
+
+        {mobileMenuOpen && (
+          <nav
+            id="mobile-primary-nav"
+            aria-label="Navegación móvil"
+            className="border-t border-border bg-background px-4 py-2 sm:px-6 lg:hidden"
+          >
+            <div className="mx-auto flex max-w-7xl flex-col gap-1">
+              <Link
+                to="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className={mobileNavLinkClass(isHome)}
+              >
+                Inicio
+              </Link>
+              <Link
+                to="/catalogo"
+                search={{ tipo: "OVA" }}
+                onClick={() => setMobileMenuOpen(false)}
+                className={mobileNavLinkClass(isOva)}
+              >
+                OVA
+              </Link>
+              <Link
+                to="/catalogo"
+                search={{ tipo: "Práctica pedagógica" }}
+                onClick={() => setMobileMenuOpen(false)}
+                className={mobileNavLinkClass(isPracticas)}
+              >
+                Prácticas Pedagógicas
+              </Link>
+            </div>
+          </nav>
+        )}
       </header>
 
       <main className="flex-1">{children}</main>

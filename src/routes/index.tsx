@@ -76,11 +76,7 @@ function Index() {
               <option value="Práctica pedagógica">Práctica pedagógica</option>
             </select>
 
-            <div className="relative min-w-0 flex-1">
-              <Search
-                aria-hidden="true"
-                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-              />
+            <div className="flex min-w-0 flex-1 items-center gap-2">
               <label htmlFor="home-search-input" className="sr-only">
                 Buscar por título, autoría, palabras clave o descripción
               </label>
@@ -90,16 +86,17 @@ function Index() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Buscar por título, autoría, palabras clave o descripción..."
-                className="min-h-11 w-full min-w-0 rounded-full bg-transparent py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+                className="min-h-11 w-full min-w-0 rounded-full bg-transparent px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
               />
+              <Button
+                type="submit"
+                size="icon"
+                aria-label="Buscar"
+                className="h-11 w-11 shrink-0 rounded-full border border-primary bg-transparent text-primary shadow-none hover:bg-primary hover:text-primary-foreground"
+              >
+                <Search className="h-4 w-4" aria-hidden="true" />
+              </Button>
             </div>
-
-            <Button
-              type="submit"
-              className="h-auto min-h-11 shrink-0 rounded-full border border-primary bg-transparent px-6 py-2.5 text-sm font-semibold text-primary shadow-none hover:bg-primary hover:text-primary-foreground"
-            >
-              Buscar
-            </Button>
           </form>
         </div>
       </section>
