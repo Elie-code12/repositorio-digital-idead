@@ -197,7 +197,7 @@ export const RESOURCES: RepositoryResource[] = [
     id: "ut-idead-ova-investigacion",
     title: "Investigación — Objeto Virtual de Aprendizaje",
     type: "OVA",
-    authors: "Autoría no indicada",
+    authors: "Ever Tique Giron",
     abstract:
       "Objeto Virtual de Aprendizaje sobre los fundamentos de la investigación, su etimología, métodos, tipos y técnicas, con recursos gráficos y actividades de autoevaluación.",
     keywords: [
