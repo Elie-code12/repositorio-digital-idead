@@ -19,3 +19,7 @@
 - [x] Sustituir las capturas por las cinco imágenes adjuntas correspondientes.
 - [x] Compactar las tarjetas y añadir selector de tarjetas/lista en portada y catálogo.
 - [x] Verificar imágenes, cambio de vista, filtros y acceso a las fichas en escritorio y móvil.
+
+## Etiquetas de filtros
+- [x] Nombrar el filtro de Dewey como "Área de conocimiento" y su chip como "Área".
+- [x] Verificar etiqueta, opciones y chip activo en el catálogo.
