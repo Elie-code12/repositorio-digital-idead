@@ -144,7 +144,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <section className="w-full overflow-hidden py-12">
         <ResourceCollection resources={recentResources} home>
           <h2 className="min-w-0 font-display text-xl font-bold text-foreground">
             Recursos recientes
