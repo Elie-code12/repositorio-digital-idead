@@ -3,7 +3,6 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Search } from "lucide-react";
 import { RESOURCES, type ResourceType } from "@/data/resources";
 import { ResourceCollection } from "@/components/ResourceCollection";
-import { HeroNetworkBackground } from "@/components/HeroNetworkBackground";
 import heroPhoto from "@/assets/hero-biblioteca.webp.asset.json";
 import { Button } from "@/components/ui/button";
 
@@ -48,18 +47,19 @@ function Index() {
   return (
     <div className="bg-background">
       <section className="relative overflow-hidden border-b border-border bg-surface-subtle">
-        <div
+        <img
           aria-hidden="true"
-          className="hero-photo absolute inset-0"
-          style={{ backgroundImage: `url(${heroPhoto.url})` }}
+          alt=""
+          src={heroPhoto.url}
+          fetchPriority="high"
+          className="hero-photo absolute inset-0 h-full w-full object-cover"
         />
         <div aria-hidden="true" className="hero-photo-wash absolute inset-0" />
-        <HeroNetworkBackground />
         <div className="relative mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 sm:py-18 lg:px-8">
-          <h1 className="font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
+          <h1 className="font-display text-3xl font-bold leading-tight text-hero-foreground sm:text-4xl lg:text-[2.75rem]">
             Repositorio Digital del IDEAD
           </h1>
-          <p className="mt-3 font-serif text-lg text-muted-foreground sm:text-xl">
+          <p className="mt-3 font-serif text-lg text-hero-foreground sm:text-xl">
             Consulta abierta de Objetos Virtuales de Aprendizaje y Prácticas Pedagógicas
           </p>
 

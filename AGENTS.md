@@ -34,5 +34,5 @@ use the editor.
 - Share card/list presentation and its view controls in ResourceCollection, using ResourceCard for both modes so metadata and resource actions stay consistent across the home and catalog.
 
 - Keep all public repository mock records, taxonomies (Dewey 000–900, CAT, formats), and pure filter helpers in `src/data/resources.ts` so routes stay stateless and filter rules remain directly testable.
-- Render the decorative Hero network as independently anchored edge SVGs with semantic palette tokens and a central fade so narrow viewports retain visible nodes without compromising text legibility.
+- Render the home hero photograph from its CDN asset pointer with a semantic dark overlay and light text; keep search controls on their own readable surfaces.
 - Serve reviewed fixed HTML packages as static source with CDN media in sandboxed readers; render PDFs with dynamically imported pdf.js and provide same-origin original downloads, so uploaded code stays isolated and downloaded resources remain self-contained without caching the portal.

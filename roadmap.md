@@ -33,3 +33,9 @@
 
 - [x] Sustituir solo la cuadrícula de portada por un Coverflow infinito con flechas, puntos y swipe.
 - [x] Verificar selección lateral, navegación a la ficha, catálogo intacto y presentación móvil.
+
+## Fondo universitario
+
+- [x] Generar e incorporar una imagen realista de una biblioteca universitaria.
+- [x] Sustituir el efecto blanco nublado por un filtro oscuro con texto claro.
+- [x] Verificar carga de la imagen, filtro oscuro, ausencia de desbordamiento y búsqueda en escritorio y celular.

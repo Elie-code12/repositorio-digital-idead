@@ -41,6 +41,7 @@
   --font-display: "Droid Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Sorts Mill Goudy", Georgia, Cambria, serif;
   --color-background: var(--background);
+  --color-hero-foreground: var(--hero-foreground);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -80,6 +81,8 @@
 }
 
 :root {
+  --hero-foreground: oklch(1 0 0);
+  --hero-photo-overlay: oklch(0.16 0 0 / 62%);
   --radius: 0.5rem;
   --background: oklch(1 0 0);
   --surface-subtle: oklch(0.9846 0.0017 247.84);
@@ -120,6 +123,8 @@
 }
 
 .dark {
+  --hero-foreground: oklch(1 0 0);
+  --hero-photo-overlay: oklch(0.16 0 0 / 62%);
   color-scheme: dark;
   --background: oklch(0.129 0.042 264.695);
   --surface-subtle: oklch(0.18 0.03 264);
@@ -179,19 +184,13 @@
   }
 }
 
-/* Real university photograph behind the hero; the wash keeps the title and search readable. */
+/* A neutral dark overlay preserves the photograph and contrast with light hero text. */
 .hero-photo {
-  background-size: cover;
-  background-position: center;
+  object-position: center;
 }
 
 .hero-photo-wash {
-  background: radial-gradient(
-    ellipse 70% 65% at 50% 50%,
-    color-mix(in oklab, var(--background) 92%, transparent) 0%,
-    color-mix(in oklab, var(--background) 80%, transparent) 45%,
-    color-mix(in oklab, var(--background) 55%, transparent) 100%
-  );
+  background: var(--hero-photo-overlay);
 }
 
 /* Keep the same edge mesh at every width; the central fade protects reading. */
