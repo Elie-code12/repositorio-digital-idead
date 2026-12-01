@@ -39,3 +39,9 @@
 - [x] Generar e incorporar una imagen realista de una biblioteca universitaria.
 - [x] Sustituir el efecto blanco nublado por un filtro oscuro con texto claro.
 - [x] Verificar carga de la imagen, filtro oscuro, ausencia de desbordamiento y búsqueda en escritorio y celular.
+
+## Botones de colecciones y guía de filtros
+
+- [ ] Sustituir las tarjetas de colecciones por botones tipo píldora dentro de una portada más amplia.
+- [ ] Añadir la pestaña y página «Cómo filtrar» con instrucciones de uso.
+- [ ] Verificar navegación, legibilidad y presentación en escritorio y móvil.

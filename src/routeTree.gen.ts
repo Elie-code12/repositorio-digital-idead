@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CatalogoRouteImport } from './routes/catalogo'
+import { Route as ComoFiltrarRouteImport } from './routes/como-filtrar'
 import { Route as ConsultaIdRouteImport } from './routes/consulta.$id'
 import { Route as RecursoIdRouteImport } from './routes/recurso.$id'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const CatalogoRoute = CatalogoRouteImport.update({
   id: '/catalogo',
   path: '/catalogo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComoFiltrarRoute = ComoFiltrarRouteImport.update({
+  id: '/como-filtrar',
+  path: '/como-filtrar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConsultaIdRoute = ConsultaIdRouteImport.update({
@@ -38,12 +44,14 @@ const RecursoIdRoute = RecursoIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/catalogo': typeof CatalogoRoute
+  '/como-filtrar': typeof ComoFiltrarRoute
   '/consulta/$id': typeof ConsultaIdRoute
   '/recurso/$id': typeof RecursoIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/catalogo': typeof CatalogoRoute
+  '/como-filtrar': typeof ComoFiltrarRoute
   '/consulta/$id': typeof ConsultaIdRoute
   '/recurso/$id': typeof RecursoIdRoute
 }
@@ -51,20 +59,29 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/catalogo': typeof CatalogoRoute
+  '/como-filtrar': typeof ComoFiltrarRoute
   '/consulta/$id': typeof ConsultaIdRoute
   '/recurso/$id': typeof RecursoIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/catalogo' | '/consulta/$id' | '/recurso/$id'
+  fullPaths:
+    '/' | '/catalogo' | '/como-filtrar' | '/consulta/$id' | '/recurso/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/catalogo' | '/consulta/$id' | '/recurso/$id'
-  id: '__root__' | '/' | '/catalogo' | '/consulta/$id' | '/recurso/$id'
+  to: '/' | '/catalogo' | '/como-filtrar' | '/consulta/$id' | '/recurso/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/catalogo'
+    | '/como-filtrar'
+    | '/consulta/$id'
+    | '/recurso/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CatalogoRoute: typeof CatalogoRoute
+  ComoFiltrarRoute: typeof ComoFiltrarRoute
   ConsultaIdRoute: typeof ConsultaIdRoute
   RecursoIdRoute: typeof RecursoIdRoute
 }
@@ -83,6 +100,13 @@ declare module '@tanstack/react-router' {
       path: '/catalogo'
       fullPath: '/catalogo'
       preLoaderRoute: typeof CatalogoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/como-filtrar': {
+      id: '/como-filtrar'
+      path: '/como-filtrar'
+      fullPath: '/como-filtrar'
+      preLoaderRoute: typeof ComoFiltrarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/consulta/$id': {
@@ -105,6 +129,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CatalogoRoute: CatalogoRoute,
+  ComoFiltrarRoute: ComoFiltrarRoute,
   ConsultaIdRoute: ConsultaIdRoute,
   RecursoIdRoute: RecursoIdRoute,
 }

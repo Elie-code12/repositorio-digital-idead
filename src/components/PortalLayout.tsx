@@ -33,6 +33,7 @@ export function PortalLayout({ children }: { children: ReactNode }) {
   const isHome = location.pathname === "/";
   const isOva = location.pathname === "/catalogo" && activeTipo === "OVA";
   const isPracticas = location.pathname === "/catalogo" && activeTipo === "Práctica pedagógica";
+  const isFilterGuide = location.pathname === "/como-filtrar";
 
   const navLinkClass = (active: boolean) =>
     cn(
@@ -74,7 +75,7 @@ export function PortalLayout({ children }: { children: ReactNode }) {
 
           <nav
             aria-label="Navegación principal"
-            className="hidden items-center gap-7 lg:flex lg:shrink-0"
+            className="hidden items-center gap-5 lg:flex lg:shrink-0"
           >
             <Link to="/" className={navLinkClass(isHome)}>
               Inicio
@@ -88,6 +89,9 @@ export function PortalLayout({ children }: { children: ReactNode }) {
               className={navLinkClass(isPracticas)}
             >
               Prácticas Pedagógicas
+            </Link>
+            <Link to="/como-filtrar" className={navLinkClass(isFilterGuide)}>
+              Cómo filtrar
             </Link>
           </nav>
 
@@ -138,6 +142,13 @@ export function PortalLayout({ children }: { children: ReactNode }) {
                 className={mobileNavLinkClass(isPracticas)}
               >
                 Prácticas Pedagógicas
+              </Link>
+              <Link
+                to="/como-filtrar"
+                onClick={() => setMobileMenuOpen(false)}
+                className={mobileNavLinkClass(isFilterGuide)}
+              >
+                Cómo filtrar
               </Link>
             </div>
           </nav>

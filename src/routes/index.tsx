@@ -55,7 +55,7 @@ function Index() {
           className="hero-photo absolute inset-0 h-full w-full object-cover"
         />
         <div aria-hidden="true" className="hero-photo-wash absolute inset-0" />
-        <div className="relative mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 sm:py-18 lg:px-8">
+        <div className="relative mx-auto max-w-7xl px-4 py-12 text-center sm:px-6 sm:py-16 lg:px-8">
           <h1 className="font-display text-3xl font-bold leading-tight text-hero-foreground sm:text-4xl lg:text-[2.75rem]">
             Repositorio Digital del IDEAD
           </h1>
@@ -67,7 +67,7 @@ function Index() {
             onSubmit={handleSubmit}
             role="search"
             aria-label="Búsqueda transversal en el repositorio"
-            className="mx-auto mt-8 flex max-w-3xl flex-col gap-2 sm:flex-row sm:items-center sm:gap-3"
+            className="mx-auto mt-8 flex max-w-4xl flex-col gap-2 sm:flex-row sm:items-center sm:gap-3"
           >
             <label htmlFor="home-search-type" className="sr-only">
               Tipo de contenido
@@ -106,48 +106,25 @@ function Index() {
               </Button>
             </div>
           </form>
-        </div>
-      </section>
 
-      <section aria-label="Colecciones" className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <Link
-            to="/catalogo"
-            search={{ tipo: "OVA" }}
-            className="group flex flex-col justify-between rounded-lg border border-border bg-card p-4 transition-colors hover:border-accent-strong hover:bg-surface-subtle sm:p-5"
-          >
-            <div>
-              <h2 className="font-display text-base font-bold text-foreground group-hover:text-primary transition-colors sm:text-lg">
-                Objetos Virtuales de Aprendizaje (OVA)
-              </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                Clasificados por las 10 clases principales de Dewey (000 a 900).
-              </p>
-            </div>
-            <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-primary-dark">
-              Explorar
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </span>
-          </Link>
-
-          <Link
-            to="/catalogo"
-            search={{ tipo: "Práctica pedagógica" }}
-            className="group flex flex-col justify-between rounded-lg border border-border bg-card p-4 transition-colors hover:border-accent-strong hover:bg-surface-subtle sm:p-5"
-          >
-            <div>
-              <h2 className="font-display text-base font-bold text-foreground group-hover:text-primary transition-colors sm:text-lg">
-                Prácticas Pedagógicas
-              </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                Clasificadas por CAT y programas de pregrado del IDEAD.
-              </p>
-            </div>
-            <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-primary-dark">
-              Explorar
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </span>
-          </Link>
+          <div className="mt-7 flex flex-col items-center justify-center gap-3 min-[420px]:flex-row">
+            <Link
+              to="/catalogo"
+              search={{ tipo: "OVA" }}
+              className="group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-accent-soft px-6 text-sm font-semibold text-primary-dark shadow-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 min-[420px]:w-auto"
+            >
+              OVAs
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/catalogo"
+              search={{ tipo: "Práctica pedagógica" }}
+              className="group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 min-[420px]:w-auto"
+            >
+              Prácticas pedagógicas
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
