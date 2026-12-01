@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import {
-  ArrowRight,
   BookOpen,
   CalendarDays,
   Download,
+  Eye,
   FileText,
   Lightbulb,
   Monitor,
@@ -96,10 +96,6 @@ function FilterGuidePage() {
         />
         <div className="px-5 pb-8 pt-9 sm:px-10 sm:pb-12 sm:pt-12">
           <header className="text-center">
-            <p className="inline-flex items-center gap-2 rounded-full border border-[#F2D5CE] bg-[#FBF0E9] px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.2em] text-[#9E1B26]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#9E1B26]" />
-              Una guía para explorar
-            </p>
             <h1 className="mx-auto mt-5 max-w-xl font-serif text-3xl leading-tight text-[#6A1017] sm:text-4xl">
               Guía paso a paso: ¿Cómo encontrar lo que buscas?
             </h1>
@@ -128,7 +124,6 @@ function FilterGuidePage() {
                 <section className="rounded-[1.5rem] border border-[#EADDD2] bg-white/80 p-4 shadow-[0_5px_18px_rgba(106,16,23,0.04)] sm:p-5">
                   <StepHeading
                     icon={<Search className="h-4 w-4" />}
-                    label="PASO 1"
                     title="Explora o busca"
                   />
                   <p className="mt-3 text-sm leading-relaxed text-[#594A45]">
@@ -154,7 +149,6 @@ function FilterGuidePage() {
                 <section className="rounded-[1.5rem] border border-[#EADDD2] bg-white/80 p-4 shadow-[0_5px_18px_rgba(106,16,23,0.04)] sm:p-5">
                   <StepHeading
                     icon={<BookOpen className="h-4 w-4" />}
-                    label="PASO 2"
                     title="Define el tipo de recurso"
                   />
                   <p className="mt-3 text-sm leading-relaxed text-[#594A45]">
@@ -197,7 +191,6 @@ function FilterGuidePage() {
                 <section className="rounded-[1.5rem] border border-[#EADDD2] bg-white/80 p-4 shadow-[0_5px_18px_rgba(106,16,23,0.04)] sm:p-5">
                   <StepHeading
                     icon={<SlidersHorizontal className="h-4 w-4" />}
-                    label="PASO 3"
                     title="Combina filtros clave"
                   />
                   <p className="mt-3 text-sm leading-relaxed text-[#594A45]">
@@ -243,8 +236,8 @@ function FilterGuidePage() {
                     to="/catalogo"
                     className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#9E1B26] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#6A1017] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E1B26] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F9EAE2]"
                   >
-                    Explorar el catálogo
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <Eye className="h-4 w-4" aria-hidden="true" />
+                    Catálogo
                   </Link>
                 </section>
               </li>
@@ -263,7 +256,7 @@ function FilterGuidePage() {
 
           <footer className="mt-8 flex items-center justify-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#A48679]">
             <span className="h-px w-8 bg-[#D9A99A]" />
-            Repositorio Digital · IDEAD
+            Explora · Lea · Aprenda
             <span className="h-px w-8 bg-[#D9A99A]" />
           </footer>
         </div>
@@ -289,13 +282,15 @@ function StepHeading({
   title,
 }: {
   icon: ReactNode;
-  label: string;
+  label?: string;
   title: string;
 }) {
   return (
     <div className="flex items-start justify-between gap-3">
       <div>
-        <p className="text-[0.65rem] font-bold tracking-[0.18em] text-[#9E1B26]">{label}</p>
+        {label && (
+          <p className="text-[0.65rem] font-bold tracking-[0.18em] text-[#9E1B26]">{label}</p>
+        )}
         <h2 className="mt-1 font-serif text-xl leading-tight text-[#6A1017] sm:text-2xl">{title}</h2>
       </div>
       <span
