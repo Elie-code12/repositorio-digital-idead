@@ -1,6 +1,6 @@
-body{padding:0;text-align:center;background:#fafafa url(/__l5e/assets-v1/42d5177f-1701-46ab-9922-37a4cc881fcd/_em_fondo_pagina.gif)}
-#lbOverlay{background:#f3f3f3 url(/__l5e/assets-v1/42d5177f-1701-46ab-9922-37a4cc881fcd/_em_fondo_pagina.gif)}
-#content{width:985px;margin:20px auto;text-align:left;position:relative;border-style:solid;border-width:1px;padding-bottom:21px;max-width:100%;background:#fff url(/__l5e/assets-v1/32d2f3e9-5159-403f-97f4-7dc5e7b7a89f/_em_columna_izquierda.gif) repeat-y 0 0;border-color:#e3e3e3;box-shadow:0 0 10px 0 #666;border-radius:5px}
+body{padding:0;text-align:center;background:#fafafa url(_em_fondo_pagina.gif)}
+#lbOverlay{background:#f3f3f3 url(_em_fondo_pagina.gif)}
+#content{width:985px;margin:20px auto;text-align:left;position:relative;border-style:solid;border-width:1px;padding-bottom:21px;max-width:100%;background:#fff url(_em_columna_izquierda.gif) repeat-y 0 0;border-color:#e3e3e3;box-shadow:0 0 10px 0 #666;border-radius:5px}
 .no-nav #content{background:#fff}
 #main-wrapper{padding:10px 20px 0 250px}
 .no-nav #main-wrapper{padding-left:20px}
@@ -51,7 +51,7 @@ html[xmlns] #content{display:block}
 * html #siteNav ul ul ul a{width:180px}
 
 #nav-toggler{margin:0;position:absolute;top:7.7em;right:20px}
-#nav-toggler a{display:block;width:11px;height:11px;background:url(/__l5e/assets-v1/ad2052b9-149e-4b23-8f3c-e4dda9e83688/_em_max_min.gif) no-repeat 0 0;outline:none}
+#nav-toggler a{display:block;width:11px;height:11px;background:url(_em_max_min.gif) no-repeat 0 0;outline:none}
 #nav-toggler .hide-nav{background-position:0 -11px}
 #nav-toggler span{position:absolute;overflow:hidden;clip:rect(0,0,0,0);height:0}
 
@@ -68,7 +68,7 @@ html[xmlns] #content{display:block}
 	#siteNav ul ul{line-height:1.1em}
 	#siteNav{margin-bottom:20px;position:relative;z-index:999;border-top:none}
 	#siteNav a{display:block;text-decoration:none;padding:.4em 10px;border:none}
-	#siteNav ul ul .daddy{background:url(/__l5e/assets-v1/d04cc193-c17c-452f-8681-b7f8fd22d7bb/_em_flecha_nav.gif) no-repeat right 50%}
+	#siteNav ul ul .daddy{background:url(_em_flecha_nav.gif) no-repeat right 50%}
 	#siteNav li{float:left}
 	#siteNav li ul{position:absolute;left:-999em;height:auto;width:14.4em;w\idth:13.9em;border-width:0.25em}
 	* html #siteNav li ul{width:13em}
