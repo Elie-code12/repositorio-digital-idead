@@ -36,7 +36,7 @@ export function ResourceCard({
         onSelect();
       }}
       className={cn(
-        "min-w-0 overflow-hidden border bg-card [overflow-wrap:anywhere]",
+        "w-full min-w-0 overflow-hidden border bg-card [overflow-wrap:anywhere]",
         isList
           ? "grid grid-cols-[6rem_minmax(0,1fr)] items-start gap-3 rounded-lg p-3 transition-colors hover:border-accent-strong sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4"
           : isCarousel
@@ -78,7 +78,7 @@ export function ResourceCard({
 
           <h3
             className={cn(
-              "font-display text-sm font-bold leading-snug text-foreground",
+              "font-display text-sm font-bold leading-snug text-foreground sm:text-base",
               isCarousel && "line-clamp-2",
             )}
           >
@@ -95,11 +95,11 @@ export function ResourceCard({
             )}
           </h3>
 
-          <p className={cn("text-xs text-muted-foreground", isCarousel && "line-clamp-2")}>
+          <p className={cn("text-sm text-muted-foreground", isCarousel && "line-clamp-2")}>
             {resource.authors}
           </p>
 
-          <p className={cn("text-xs font-medium text-foreground/85", isCarousel && "line-clamp-2")}>
+          <p className={cn("text-sm font-medium text-foreground/85", isCarousel && "line-clamp-2")}>
             {resource.classificationLabel}
           </p>
         </div>

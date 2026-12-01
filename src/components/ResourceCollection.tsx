@@ -20,7 +20,7 @@ export function ResourceCollection({ resources, children, home = false }: Resour
   }
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0 flex-1">{children}</div>
         <div role="group" aria-label="Vista de recursos" className="flex shrink-0 gap-1">
@@ -48,7 +48,7 @@ export function ResourceCollection({ resources, children, home = false }: Resour
       </div>
       <div
         className={cn(
-          "grid gap-4",
+          "grid min-w-0 gap-3 sm:gap-4",
           view === "list"
             ? "grid-cols-1"
             : home

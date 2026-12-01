@@ -124,14 +124,14 @@ function CatalogoPage() {
       ? "Objetos Virtuales de Aprendizaje (OVA)"
       : filters.tipo === "Práctica pedagógica"
         ? "Prácticas Pedagógicas"
-        : "Catálogo del repositorio";
+        : "Catálogo general";
 
   const countLabel = filtered.length === 1 ? "1 resultado" : `${filtered.length} resultados`;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="border-b border-border pb-6">
-        <h1 className="font-display text-2xl font-bold text-foreground sm:text-3xl">
+        <h1 className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
           {pageHeading}
         </h1>
 
@@ -166,7 +166,7 @@ function CatalogoPage() {
         </form>
       </div>
 
-      <div className="mt-6 grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:items-start lg:gap-8">
+      <div className="mt-6 grid min-w-0 grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:items-start lg:gap-8">
         <CatalogSidebar
           filters={filters}
           onUpdate={updateFilters}

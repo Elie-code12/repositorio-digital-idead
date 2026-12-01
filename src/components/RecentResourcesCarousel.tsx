@@ -1,7 +1,5 @@
 import { useRef, useState, type PointerEvent, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { RepositoryResource } from "@/data/resources";
-import { Button } from "@/components/ui/button";
 import { ResourceCard } from "@/components/ResourceCard";
 import { cn } from "@/lib/utils";
 import { getCircularOffset, wrapCarouselIndex } from "@/lib/carousel";
@@ -83,7 +81,7 @@ export function RecentResourcesCarousel({ resources, children }: RecentResources
           return (
             <div
               key={resource.id}
-              className="absolute top-3 w-[15.5rem] transition-all duration-500 ease-out motion-reduce:transition-none sm:w-[18.75rem]"
+              className="absolute top-3 w-[calc(100vw-2rem)] max-w-[18rem] transition-all duration-500 ease-out motion-reduce:transition-none sm:w-[18.75rem] sm:max-w-none"
               style={{
                 left: slideLeft(offset),
                 transform: `translateX(-50%) scale(${scale})`,
@@ -106,18 +104,12 @@ export function RecentResourcesCarousel({ resources, children }: RecentResources
         Recurso {activeIndex + 1} de {resources.length}: {resources[activeIndex]?.title}
       </p>
 
-      <div className="mx-auto -mt-2 flex w-fit items-center justify-center gap-4 px-4">
-        <Button
-          type="button"
-          size="icon"
-          aria-label="Recurso anterior"
-          onClick={() => goTo(activeIndex - 1)}
-          className="h-11 w-11 rounded-full bg-primary text-primary-foreground shadow-md hover:bg-primary-dark"
+      <div className="mx-auto -mt-2 flex w-fit items-center justify-center px-4">
+        <div
+          role="group"
+          className="flex items-center gap-1"
+          aria-label="Posición del carrusel"
         >
-          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-        </Button>
-
-        <div className="flex items-center gap-2" aria-label="Posición del carrusel">
           {resources.map((resource, index) => (
             <button
               key={resource.id}
@@ -125,10 +117,7 @@ export function RecentResourcesCarousel({ resources, children }: RecentResources
               aria-label={`Mostrar recurso ${index + 1} de ${resources.length}: ${resource.title}`}
               aria-current={index === activeIndex ? "true" : undefined}
               onClick={() => goTo(index)}
-              className={cn(
-                "flex h-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                index === activeIndex ? "w-7" : "w-4",
-              )}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span
                 className={cn(
@@ -141,16 +130,6 @@ export function RecentResourcesCarousel({ resources, children }: RecentResources
             </button>
           ))}
         </div>
-
-        <Button
-          type="button"
-          size="icon"
-          aria-label="Recurso siguiente"
-          onClick={() => goTo(activeIndex + 1)}
-          className="h-11 w-11 rounded-full bg-primary text-primary-foreground shadow-md hover:bg-primary-dark"
-        >
-          <ChevronRight className="h-5 w-5" aria-hidden="true" />
-        </Button>
       </div>
     </div>
   );

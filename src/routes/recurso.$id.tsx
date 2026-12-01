@@ -156,7 +156,7 @@ function RecursoDetailPage() {
             </p>
 
             <div className="pt-1">
-              <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+              <h3 className="mb-2.5 font-display text-xs font-bold uppercase tracking-wide text-muted-foreground">
                 Palabras clave
               </h3>
               <div className="flex flex-wrap gap-2">
