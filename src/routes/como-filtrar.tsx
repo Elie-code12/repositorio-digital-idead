@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   BookOpen,
   CalendarDays,
@@ -85,16 +85,16 @@ function BackgroundVectors() {
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
       <style>{`
         @keyframes filter-guide-drift {
-          0%, 100% { transform: translateY(0) rotate(0deg); }
-          50% { transform: translateY(-12px) rotate(3deg); }
+          from { transform: translateY(0) rotate(0deg); }
+          to { transform: translateY(-6px) rotate(1deg); }
         }
         .filter-guide-drift {
-          animation: filter-guide-drift 20s ease-in-out infinite;
+          animation: filter-guide-drift 15s ease-in-out infinite alternate;
           transform-box: fill-box;
           transform-origin: center;
         }
         .filter-guide-drift-slow {
-          animation-duration: 27s;
+          animation-duration: 18s;
           animation-delay: -9s;
         }
         @media (prefers-reduced-motion: reduce) {
@@ -156,7 +156,49 @@ function BackgroundVectors() {
   );
 }
 
+function useScrollReveal<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(element);
+        }
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, []);
+
+  return { ref, isVisible };
+}
+
+function revealStateClass(isVisible: boolean) {
+  return isVisible
+    ? "translate-y-0 scale-100 opacity-100"
+    : "translate-y-6 scale-[0.98] opacity-0";
+}
+
 function FilterGuidePage() {
+  const firstStep = useScrollReveal<HTMLLIElement>();
+  const secondStep = useScrollReveal<HTMLLIElement>();
+  const thirdStep = useScrollReveal<HTMLLIElement>();
+  const fourthStep = useScrollReveal<HTMLLIElement>();
+  const noteReveal = useScrollReveal<HTMLElement>();
+
   return (
     <div
       className="relative isolate min-h-full overflow-hidden bg-[#FAF6F0] px-4 py-8 sm:px-6 sm:py-12"
@@ -196,12 +238,12 @@ function FilterGuidePage() {
               className="absolute bottom-10 left-[1.2rem] top-8 border-l-2 border-dotted border-[#D9A99A]"
             />
             <ol className="relative space-y-4 sm:space-y-5">
-              <li
-                className="group relative animate-in fade-in slide-in-from-bottom-4 pl-12 duration-700 motion-reduce:animate-none sm:pl-14"
-                style={{ animationDelay: "0ms" }}
-              >
-                <StepNumber number="1" />
-                <section className="rounded-[1.5rem] border border-[#EADDD2] bg-white/80 p-4 shadow-[0_5px_18px_rgba(106,16,23,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:p-5">
+              <li ref={firstStep.ref} className="group relative pl-12 sm:pl-14">
+                <StepNumber number="1" isVisible={firstStep.isVisible} delay={0} />
+                <section
+                  className={`rounded-[1.5rem] border border-[#EADDD2] bg-white/80 p-4 shadow-[0_5px_18px_rgba(106,16,23,0.04)] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-md motion-reduce:transition-none sm:p-5 ${revealStateClass(firstStep.isVisible)}`}
+                  style={{ transitionDelay: firstStep.isVisible ? "120ms" : "0ms" }}
+                >
                   <StepHeading
                     icon={<Search className="h-4 w-4" />}
                     title="Explora o busca"
@@ -224,12 +266,12 @@ function FilterGuidePage() {
                 </section>
               </li>
 
-              <li
-                className="group relative animate-in fade-in slide-in-from-bottom-4 pl-12 duration-700 motion-reduce:animate-none sm:pl-14"
-                style={{ animationDelay: "140ms" }}
-              >
-                <StepNumber number="2" />
-                <section className="rounded-[1.5rem] border border-[#EADDD2] bg-white/80 p-4 shadow-[0_5px_18px_rgba(106,16,23,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:p-5">
+              <li ref={secondStep.ref} className="group relative pl-12 sm:pl-14">
+                <StepNumber number="2" isVisible={secondStep.isVisible} delay={100} />
+                <section
+                  className={`rounded-[1.5rem] border border-[#EADDD2] bg-white/80 p-4 shadow-[0_5px_18px_rgba(106,16,23,0.04)] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-md motion-reduce:transition-none sm:p-5 ${revealStateClass(secondStep.isVisible)}`}
+                  style={{ transitionDelay: secondStep.isVisible ? "220ms" : "0ms" }}
+                >
                   <StepHeading
                     icon={<BookOpen className="h-4 w-4" />}
                     title="Define el tipo de recurso"
@@ -263,12 +305,12 @@ function FilterGuidePage() {
                 </section>
               </li>
 
-              <li
-                className="group relative animate-in fade-in slide-in-from-bottom-4 pl-12 duration-700 motion-reduce:animate-none sm:pl-14"
-                style={{ animationDelay: "280ms" }}
-              >
-                <StepNumber number="3" />
-                <section className="rounded-[1.5rem] border border-[#EADDD2] bg-white/80 p-4 shadow-[0_5px_18px_rgba(106,16,23,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:p-5">
+              <li ref={thirdStep.ref} className="group relative pl-12 sm:pl-14">
+                <StepNumber number="3" isVisible={thirdStep.isVisible} delay={200} />
+                <section
+                  className={`rounded-[1.5rem] border border-[#EADDD2] bg-white/80 p-4 shadow-[0_5px_18px_rgba(106,16,23,0.04)] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-md motion-reduce:transition-none sm:p-5 ${revealStateClass(thirdStep.isVisible)}`}
+                  style={{ transitionDelay: thirdStep.isVisible ? "320ms" : "0ms" }}
+                >
                   <StepHeading
                     icon={<SlidersHorizontal className="h-4 w-4" />}
                     title="Combina filtros clave"
@@ -298,12 +340,12 @@ function FilterGuidePage() {
                 </section>
               </li>
 
-              <li
-                className="group relative animate-in fade-in slide-in-from-bottom-4 pl-12 duration-700 motion-reduce:animate-none sm:pl-14"
-                style={{ animationDelay: "420ms" }}
-              >
-                <StepNumber number="4" />
-                <section className="rounded-[1.5rem] border border-[#E9C9BE] bg-[#F9EAE2] p-4 shadow-[0_5px_18px_rgba(106,16,23,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:p-5">
+              <li ref={fourthStep.ref} className="group relative pl-12 sm:pl-14">
+                <StepNumber number="4" isVisible={fourthStep.isVisible} delay={300} />
+                <section
+                  className={`rounded-[1.5rem] border border-[#E9C9BE] bg-[#F9EAE2] p-4 shadow-[0_5px_18px_rgba(106,16,23,0.05)] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-md motion-reduce:transition-none sm:p-5 ${revealStateClass(fourthStep.isVisible)}`}
+                  style={{ transitionDelay: fourthStep.isVisible ? "420ms" : "0ms" }}
+                >
                   <StepHeading
                     icon={<Download className="h-4 w-4" />}
                     title="¡Listo para consultar!"
@@ -314,7 +356,7 @@ function FilterGuidePage() {
                   </p>
                   <Link
                     to="/catalogo"
-                    className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#9E1B26] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#6A1017] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E1B26] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F9EAE2]"
+                    className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#B30000] underline decoration-[#B30000]/35 underline-offset-4 transition-colors duration-300 hover:text-[#6A1017] hover:decoration-[#B30000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B30000] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F9EAE2]"
                   >
                     <Eye className="h-4 w-4" aria-hidden="true" />
                     Catálogo
@@ -324,7 +366,11 @@ function FilterGuidePage() {
             </ol>
           </div>
 
-          <aside className="ml-12 mt-5 flex items-start gap-3 rounded-2xl border border-[#E8D8CF] bg-[#FFF9F1] p-4 sm:ml-14 sm:p-5">
+          <aside
+            ref={noteReveal.ref}
+            className={`ml-12 mt-5 flex items-start gap-3 rounded-2xl border border-[#E8D8CF] bg-[#FFF9F1] p-4 transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:ml-14 sm:p-5 ${revealStateClass(noteReveal.isVisible)}`}
+            style={{ transitionDelay: noteReveal.isVisible ? "120ms" : "0ms" }}
+          >
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F2D5CE] text-[#6A1017]">
               <Lightbulb className="h-4 w-4" aria-hidden="true" />
             </span>
@@ -345,11 +391,20 @@ function FilterGuidePage() {
   );
 }
 
-function StepNumber({ number }: { number: string }) {
+function StepNumber({
+  number,
+  isVisible,
+  delay,
+}: {
+  number: string;
+  isVisible: boolean;
+  delay: number;
+}) {
   return (
     <span
       aria-hidden="true"
-      className="absolute left-0 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-full border-[3px] border-[#FFFCF8] bg-[#9E1B26] font-serif text-lg font-bold text-white shadow-[0_0_0_1px_#D9A99A] transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-md"
+      className={`absolute left-0 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-full border-[3px] border-[#FFFCF8] bg-[#9E1B26] font-serif text-lg font-bold text-white shadow-[0_0_0_1px_#D9A99A] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-md motion-reduce:transition-none ${revealStateClass(isVisible)}`}
+      style={{ transitionDelay: isVisible ? `${delay}ms` : "0ms" }}
     >
       {number}
     </span>
