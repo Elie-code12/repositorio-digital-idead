@@ -80,16 +80,93 @@ function StudentIllustration() {
   );
 }
 
+function BackgroundVectors() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+      <style>{`
+        @keyframes filter-guide-drift {
+          0%, 100% { transform: translateY(0) rotate(0deg); }
+          50% { transform: translateY(-12px) rotate(3deg); }
+        }
+        .filter-guide-drift {
+          animation: filter-guide-drift 20s ease-in-out infinite;
+          transform-box: fill-box;
+          transform-origin: center;
+        }
+        .filter-guide-drift-slow {
+          animation-duration: 27s;
+          animation-delay: -9s;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .filter-guide-drift,
+          .filter-guide-drift-slow {
+            animation: none;
+          }
+        }
+      `}</style>
+      <svg
+        viewBox="0 0 240 280"
+        className="absolute -left-12 top-48 h-56 w-56 opacity-70 sm:left-4 sm:h-64 sm:w-64"
+      >
+        <g className="filter-guide-drift">
+          <path
+            d="M50 54c26-30 83-35 115-8 32 26 43 68 21 98-18 25-16 60-47 76-36 19-93 2-108-38-11-29 12-51 8-77-3-19-9-35 11-51Z"
+            fill="#FFBFBF"
+            fillOpacity=".24"
+          />
+          <path
+            d="m30 94 52 28 54-48 61 46-37 74-70-17-48 27"
+            fill="none"
+            stroke="#B30000"
+            strokeOpacity=".2"
+            strokeWidth="1.5"
+          />
+          <circle cx="30" cy="94" r="4" fill="#B30000" fillOpacity=".28" />
+          <circle cx="82" cy="122" r="5" fill="#FFBFBF" stroke="#B30000" strokeOpacity=".2" />
+          <circle cx="136" cy="74" r="4" fill="#B30000" fillOpacity=".22" />
+          <circle cx="160" cy="194" r="5" fill="#FFBFBF" stroke="#B30000" strokeOpacity=".2" />
+          <circle cx="90" cy="177" r="3" fill="#B30000" fillOpacity=".24" />
+        </g>
+      </svg>
+      <svg
+        viewBox="0 0 260 300"
+        className="absolute -right-16 top-[58rem] h-64 w-64 opacity-70 sm:right-0 sm:h-72 sm:w-72"
+      >
+        <g className="filter-guide-drift filter-guide-drift-slow">
+          <path
+            d="M52 39c28-22 72-17 91 8 19 24 11 49 34 71 25 24 48 35 38 73-10 37-54 70-97 62-34-6-44-31-76-42-34-12-54-36-44-74 8-32 19-78 54-98Z"
+            fill="#FFBFBF"
+            fillOpacity=".2"
+          />
+          <path
+            d="m28 83 63 29 56-46 57 53-30 63-66-12-43 50"
+            fill="none"
+            stroke="#B30000"
+            strokeOpacity=".18"
+            strokeWidth="1.5"
+          />
+          <circle cx="28" cy="83" r="4" fill="#B30000" fillOpacity=".24" />
+          <circle cx="91" cy="112" r="5" fill="#FFBFBF" stroke="#B30000" strokeOpacity=".18" />
+          <circle cx="147" cy="66" r="4" fill="#B30000" fillOpacity=".22" />
+          <circle cx="174" cy="182" r="5" fill="#FFBFBF" stroke="#B30000" strokeOpacity=".18" />
+          <circle cx="108" cy="170" r="3" fill="#B30000" fillOpacity=".2" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 function FilterGuidePage() {
   return (
     <div
-      className="min-h-full bg-[#FAF6F0] px-4 py-8 sm:px-6 sm:py-12"
+      className="relative isolate min-h-full overflow-hidden bg-[#FAF6F0] px-4 py-8 sm:px-6 sm:py-12"
       style={{
         backgroundImage: "radial-gradient(rgba(106, 16, 23, 0.06) 0.7px, transparent 0.7px)",
         backgroundSize: "18px 18px",
       }}
     >
-      <article className="relative mx-auto max-w-2xl overflow-hidden rounded-[2rem] border border-[#E8D8CF] bg-[#FFFCF8] shadow-[0_24px_70px_rgba(106,16,23,0.10)]">
+      <BackgroundVectors />
+      <article className="relative z-10 mx-auto max-w-2xl overflow-hidden rounded-[2rem] border border-[#E8D8CF] bg-[#FFFCF8] shadow-[0_24px_70px_rgba(106,16,23,0.10)]">
         <div
           aria-hidden="true"
           className="h-1.5 bg-gradient-to-r from-[#F2D5CE] via-[#9E1B26] to-[#F2D5CE]"
@@ -119,9 +196,12 @@ function FilterGuidePage() {
               className="absolute bottom-10 left-[1.2rem] top-8 border-l-2 border-dotted border-[#D9A99A]"
             />
             <ol className="relative space-y-4 sm:space-y-5">
-              <li className="relative pl-12 sm:pl-14">
+              <li
+                className="group relative animate-in fade-in slide-in-from-bottom-4 pl-12 duration-700 motion-reduce:animate-none sm:pl-14"
+                style={{ animationDelay: "0ms" }}
+              >
                 <StepNumber number="1" />
-                <section className="rounded-[1.5rem] border border-[#EADDD2] bg-white/80 p-4 shadow-[0_5px_18px_rgba(106,16,23,0.04)] sm:p-5">
+                <section className="rounded-[1.5rem] border border-[#EADDD2] bg-white/80 p-4 shadow-[0_5px_18px_rgba(106,16,23,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:p-5">
                   <StepHeading
                     icon={<Search className="h-4 w-4" />}
                     title="Explora o busca"
@@ -144,9 +224,12 @@ function FilterGuidePage() {
                 </section>
               </li>
 
-              <li className="relative pl-12 sm:pl-14">
+              <li
+                className="group relative animate-in fade-in slide-in-from-bottom-4 pl-12 duration-700 motion-reduce:animate-none sm:pl-14"
+                style={{ animationDelay: "140ms" }}
+              >
                 <StepNumber number="2" />
-                <section className="rounded-[1.5rem] border border-[#EADDD2] bg-white/80 p-4 shadow-[0_5px_18px_rgba(106,16,23,0.04)] sm:p-5">
+                <section className="rounded-[1.5rem] border border-[#EADDD2] bg-white/80 p-4 shadow-[0_5px_18px_rgba(106,16,23,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:p-5">
                   <StepHeading
                     icon={<BookOpen className="h-4 w-4" />}
                     title="Define el tipo de recurso"
@@ -156,39 +239,36 @@ function FilterGuidePage() {
                     ese tipo de recurso.
                   </p>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                    <div className="flex items-start gap-3 rounded-2xl border border-[#F0D8CF] bg-[#FBF2EC] p-3.5">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#9E1B26] shadow-sm">
+                    <div className="group/item flex items-start gap-3 rounded-2xl border border-[#F0D8CF] bg-[#FBF2EC] p-3.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#9E1B26] shadow-sm transition-transform duration-300 group-hover/item:scale-110">
                         <Monitor className="h-5 w-5" aria-hidden="true" />
                       </span>
                       <div>
                         <h3 className="font-serif text-base text-[#6A1017]">
-                          Objetos Virtuales (OVA)
+                          Objetos Virtuales de Aprendizaje
                         </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-[#76645B]">
-                          Recursos digitales para aprender y explorar.
-                        </p>
                       </div>
                     </div>
-                    <div className="flex items-start gap-3 rounded-2xl border border-[#E9DFD1] bg-[#F8F5EC] p-3.5">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#9E1B26] shadow-sm">
+                    <div className="group/item flex items-start gap-3 rounded-2xl border border-[#E9DFD1] bg-[#F8F5EC] p-3.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#9E1B26] shadow-sm transition-transform duration-300 group-hover/item:scale-110">
                         <Users className="h-5 w-5" aria-hidden="true" />
                       </span>
                       <div>
                         <h3 className="font-serif text-base text-[#6A1017]">
                           Prácticas Pedagógicas
                         </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-[#76645B]">
-                          Experiencias y trabajos de formación.
-                        </p>
                       </div>
                     </div>
                   </div>
                 </section>
               </li>
 
-              <li className="relative pl-12 sm:pl-14">
+              <li
+                className="group relative animate-in fade-in slide-in-from-bottom-4 pl-12 duration-700 motion-reduce:animate-none sm:pl-14"
+                style={{ animationDelay: "280ms" }}
+              >
                 <StepNumber number="3" />
-                <section className="rounded-[1.5rem] border border-[#EADDD2] bg-white/80 p-4 shadow-[0_5px_18px_rgba(106,16,23,0.04)] sm:p-5">
+                <section className="rounded-[1.5rem] border border-[#EADDD2] bg-white/80 p-4 shadow-[0_5px_18px_rgba(106,16,23,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:p-5">
                   <StepHeading
                     icon={<SlidersHorizontal className="h-4 w-4" />}
                     title="Combina filtros clave"
@@ -200,13 +280,11 @@ function FilterGuidePage() {
                     <FilterNote
                       label="Para OVA"
                       description="Área de conocimiento"
-                      detail="Dewey 000–900"
                       icon={<Monitor className="h-4 w-4" />}
                     />
                     <FilterNote
                       label="Para Prácticas"
                       description="CAT (Centros de Atención)"
-                      detail="Programa de formación"
                       icon={<Users className="h-4 w-4" />}
                     />
                   </div>
@@ -220,12 +298,14 @@ function FilterGuidePage() {
                 </section>
               </li>
 
-              <li className="relative pl-12 sm:pl-14">
+              <li
+                className="group relative animate-in fade-in slide-in-from-bottom-4 pl-12 duration-700 motion-reduce:animate-none sm:pl-14"
+                style={{ animationDelay: "420ms" }}
+              >
                 <StepNumber number="4" />
-                <section className="rounded-[1.5rem] border border-[#E9C9BE] bg-[#F9EAE2] p-4 shadow-[0_5px_18px_rgba(106,16,23,0.05)] sm:p-5">
+                <section className="rounded-[1.5rem] border border-[#E9C9BE] bg-[#F9EAE2] p-4 shadow-[0_5px_18px_rgba(106,16,23,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:p-5">
                   <StepHeading
                     icon={<Download className="h-4 w-4" />}
-                    label="PASO 4"
                     title="¡Listo para consultar!"
                   />
                   <p className="mt-3 text-sm leading-relaxed text-[#594A45]">
@@ -269,7 +349,7 @@ function StepNumber({ number }: { number: string }) {
   return (
     <span
       aria-hidden="true"
-      className="absolute left-0 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-full border-[3px] border-[#FFFCF8] bg-[#9E1B26] font-serif text-lg font-bold text-white shadow-[0_0_0_1px_#D9A99A]"
+      className="absolute left-0 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-full border-[3px] border-[#FFFCF8] bg-[#9E1B26] font-serif text-lg font-bold text-white shadow-[0_0_0_1px_#D9A99A] transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-md"
     >
       {number}
     </span>
@@ -278,24 +358,19 @@ function StepNumber({ number }: { number: string }) {
 
 function StepHeading({
   icon,
-  label,
   title,
 }: {
   icon: ReactNode;
-  label?: string;
   title: string;
 }) {
   return (
     <div className="flex items-start justify-between gap-3">
       <div>
-        {label && (
-          <p className="text-[0.65rem] font-bold tracking-[0.18em] text-[#9E1B26]">{label}</p>
-        )}
-        <h2 className="mt-1 font-serif text-xl leading-tight text-[#6A1017] sm:text-2xl">{title}</h2>
+        <h2 className="font-serif text-xl leading-tight text-[#6A1017] sm:text-2xl">{title}</h2>
       </div>
       <span
         aria-hidden="true"
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#F0D8CF] bg-[#FBF2EC] text-[#9E1B26]"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#F0D8CF] bg-[#FBF2EC] text-[#9E1B26] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"
       >
         {icon}
       </span>
@@ -306,19 +381,17 @@ function StepHeading({
 function FilterNote({
   label,
   description,
-  detail,
   icon,
 }: {
   label: string;
   description: string;
-  detail: string;
   icon: ReactNode;
 }) {
   return (
-    <div className="flex gap-3 rounded-xl border border-[#EADDD2] bg-[#FBF8F3] p-3.5">
+    <div className="group/item flex gap-3 rounded-xl border border-[#EADDD2] bg-[#FBF8F3] p-3.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
       <span
         aria-hidden="true"
-        className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F2D5CE] text-[#6A1017]"
+        className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F2D5CE] text-[#6A1017] transition-transform duration-300 group-hover/item:scale-110"
       >
         {icon}
       </span>
@@ -327,7 +400,6 @@ function FilterNote({
           {label}
         </p>
         <p className="mt-1 text-sm font-semibold text-[#6A1017]">{description}</p>
-        <p className="mt-0.5 text-xs leading-relaxed text-[#76645B]">{detail}</p>
       </div>
     </div>
   );
@@ -335,7 +407,7 @@ function FilterNote({
 
 function FilterChip({ icon, label }: { icon: ReactNode; label: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E8D8CF] bg-white px-3 py-1.5 text-xs font-semibold text-[#6A1017]">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E8D8CF] bg-white px-3 py-1.5 text-xs font-semibold text-[#6A1017] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D9A99A] hover:shadow-sm">
       <span aria-hidden="true">{icon}</span>
       {label}
     </span>
