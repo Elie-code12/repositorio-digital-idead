@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Search } from "lucide-react";
 import { RESOURCES, type ResourceType } from "@/data/resources";
@@ -37,6 +37,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const navigate = useNavigate();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [selectedType, setSelectedType] = useState<"Todos" | ResourceType>("Todos");
 
@@ -45,8 +46,13 @@ function Index() {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const trimmed = query.trim();
+    if (!trimmed) {
+      inputRef.current?.focus();
+      return;
+    }
+
     const search: { q?: string; tipo?: ResourceType } = {};
-    if (trimmed) search.q = trimmed;
+    search.q = trimmed;
     if (selectedType !== "Todos") search.tipo = selectedType;
     void navigate({ to: "/catalogo", search });
   };
@@ -103,6 +109,7 @@ function Index() {
                 Buscar por título, autoría, palabras clave o descripción
               </label>
               <input
+                ref={inputRef}
                 id="home-search-input"
                 type="search"
                 value={query}
