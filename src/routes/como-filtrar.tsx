@@ -80,79 +80,142 @@ function StudentIllustration() {
   );
 }
 
-function BackgroundVectors() {
+type DigitalNode = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  radius: number;
+  shape: "dot" | "square" | "ring";
+};
+
+function DigitalNetworkBackground() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context) return;
+
+    let width = 0;
+    let height = 0;
+    let frameId = 0;
+    let lastTimestamp = 0;
+    const nodes: DigitalNode[] = Array.from({ length: 40 }, (_, index) => {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 5 + Math.random() * 10;
+      return {
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        radius: 1.5 + Math.random() * 1.5,
+        shape: index % 3 === 0 ? "dot" : index % 3 === 1 ? "square" : "ring",
+      };
+    });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const resize = () => {
+      const pixelRatio = window.devicePixelRatio || 1;
+      const previousWidth = width;
+      const previousHeight = height;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+      if (previousWidth && previousHeight) {
+        nodes.forEach((node) => {
+          node.x = (node.x / previousWidth) * width;
+          node.y = (node.y / previousHeight) * height;
+        });
+      }
+    };
+
+    const draw = (timestamp: number) => {
+      const elapsed = lastTimestamp ? Math.min((timestamp - lastTimestamp) / 1000, 0.05) : 0;
+      lastTimestamp = timestamp;
+      context.clearRect(0, 0, width, height);
+
+      nodes.forEach((node) => {
+        node.x += node.vx * elapsed;
+        node.y += node.vy * elapsed;
+        if (node.x < 0 || node.x > width) node.vx *= -1;
+        if (node.y < 0 || node.y > height) node.vy *= -1;
+        node.x = Math.max(0, Math.min(width, node.x));
+        node.y = Math.max(0, Math.min(height, node.y));
+      });
+
+      for (let first = 0; first < nodes.length; first += 1) {
+        const node = nodes[first];
+        if (!node) continue;
+
+        for (let second = first + 1; second < nodes.length; second += 1) {
+          const neighbor = nodes[second];
+          if (!neighbor) continue;
+          const dx = node.x - neighbor.x;
+          const dy = node.y - neighbor.y;
+          if (dx * dx + dy * dy > 145 * 145) continue;
+
+          context.beginPath();
+          context.strokeStyle =
+            (first + second) % 2 === 0
+              ? "rgba(179, 0, 0, 0.18)"
+              : "rgba(255, 191, 191, 0.2)";
+          context.lineWidth = 0.8;
+          context.moveTo(node.x, node.y);
+          context.lineTo(neighbor.x, neighbor.y);
+          context.stroke();
+        }
+      }
+
+      nodes.forEach((node, index) => {
+        context.beginPath();
+        context.fillStyle =
+          index % 2 === 0 ? "rgba(179, 0, 0, 0.22)" : "rgba(255, 191, 191, 0.25)";
+        context.strokeStyle = "rgba(179, 0, 0, 0.2)";
+        if (node.shape === "square") {
+          context.fillRect(
+            node.x - node.radius,
+            node.y - node.radius,
+            node.radius * 2,
+            node.radius * 2,
+          );
+        } else {
+          context.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+          if (node.shape === "ring") context.stroke();
+          else context.fill();
+        }
+      });
+
+      if (!reduceMotion) frameId = window.requestAnimationFrame(draw);
+    };
+
+    const handleResize = () => {
+      resize();
+      if (reduceMotion) {
+        window.cancelAnimationFrame(frameId);
+        frameId = window.requestAnimationFrame(draw);
+      }
+    };
+
+    resize();
+    frameId = window.requestAnimationFrame(draw);
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-      <style>{`
-        @keyframes filter-guide-drift {
-          from { transform: translateY(0) rotate(0deg); }
-          to { transform: translateY(-6px) rotate(1deg); }
-        }
-        .filter-guide-drift {
-          animation: filter-guide-drift 15s ease-in-out infinite alternate;
-          transform-box: fill-box;
-          transform-origin: center;
-        }
-        .filter-guide-drift-slow {
-          animation-duration: 18s;
-          animation-delay: -9s;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .filter-guide-drift,
-          .filter-guide-drift-slow {
-            animation: none;
-          }
-        }
-      `}</style>
-      <svg
-        viewBox="0 0 240 280"
-        className="absolute -left-12 top-48 h-56 w-56 opacity-70 sm:left-4 sm:h-64 sm:w-64"
-      >
-        <g className="filter-guide-drift">
-          <path
-            d="M50 54c26-30 83-35 115-8 32 26 43 68 21 98-18 25-16 60-47 76-36 19-93 2-108-38-11-29 12-51 8-77-3-19-9-35 11-51Z"
-            fill="#FFBFBF"
-            fillOpacity=".24"
-          />
-          <path
-            d="m30 94 52 28 54-48 61 46-37 74-70-17-48 27"
-            fill="none"
-            stroke="#B30000"
-            strokeOpacity=".2"
-            strokeWidth="1.5"
-          />
-          <circle cx="30" cy="94" r="4" fill="#B30000" fillOpacity=".28" />
-          <circle cx="82" cy="122" r="5" fill="#FFBFBF" stroke="#B30000" strokeOpacity=".2" />
-          <circle cx="136" cy="74" r="4" fill="#B30000" fillOpacity=".22" />
-          <circle cx="160" cy="194" r="5" fill="#FFBFBF" stroke="#B30000" strokeOpacity=".2" />
-          <circle cx="90" cy="177" r="3" fill="#B30000" fillOpacity=".24" />
-        </g>
-      </svg>
-      <svg
-        viewBox="0 0 260 300"
-        className="absolute -right-16 top-[58rem] h-64 w-64 opacity-70 sm:right-0 sm:h-72 sm:w-72"
-      >
-        <g className="filter-guide-drift filter-guide-drift-slow">
-          <path
-            d="M52 39c28-22 72-17 91 8 19 24 11 49 34 71 25 24 48 35 38 73-10 37-54 70-97 62-34-6-44-31-76-42-34-12-54-36-44-74 8-32 19-78 54-98Z"
-            fill="#FFBFBF"
-            fillOpacity=".2"
-          />
-          <path
-            d="m28 83 63 29 56-46 57 53-30 63-66-12-43 50"
-            fill="none"
-            stroke="#B30000"
-            strokeOpacity=".18"
-            strokeWidth="1.5"
-          />
-          <circle cx="28" cy="83" r="4" fill="#B30000" fillOpacity=".24" />
-          <circle cx="91" cy="112" r="5" fill="#FFBFBF" stroke="#B30000" strokeOpacity=".18" />
-          <circle cx="147" cy="66" r="4" fill="#B30000" fillOpacity=".22" />
-          <circle cx="174" cy="182" r="5" fill="#FFBFBF" stroke="#B30000" strokeOpacity=".18" />
-          <circle cx="108" cy="170" r="3" fill="#B30000" fillOpacity=".2" />
-        </g>
-      </svg>
-    </div>
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="fixed inset-0 pointer-events-none z-0"
+    />
   );
 }
 
@@ -207,7 +270,7 @@ function FilterGuidePage() {
         backgroundSize: "18px 18px",
       }}
     >
-      <BackgroundVectors />
+      <DigitalNetworkBackground />
       <article className="relative z-10 mx-auto max-w-2xl overflow-hidden rounded-[2rem] border border-[#E8D8CF] bg-[#FFFCF8] shadow-[0_24px_70px_rgba(106,16,23,0.10)]">
         <div
           aria-hidden="true"
