@@ -53,7 +53,7 @@ export function PortalLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
         <div className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-1.5 sm:px-6 lg:flex lg:justify-between lg:gap-6 lg:px-8">
           <Link
             to="/"
@@ -117,7 +117,7 @@ export function PortalLayout({ children }: { children: ReactNode }) {
           <nav
             id="mobile-primary-nav"
             aria-label="Navegación móvil"
-            className="border-t border-border bg-background px-4 py-2 sm:px-6 lg:hidden"
+            className="relative z-50 border-t border-border bg-background px-4 py-2 sm:px-6 lg:hidden"
           >
             <div className="mx-auto flex max-w-7xl flex-col gap-1">
               <Link

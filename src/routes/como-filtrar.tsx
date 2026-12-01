@@ -255,13 +255,10 @@ function FilterGuidePage() {
                     aria-hidden="true"
                     className="mt-4 flex min-w-0 items-center gap-2 rounded-xl border border-[#E6D8CF] bg-[#FBF8F3] px-3 py-2.5 text-xs text-[#8B7B73] sm:text-sm"
                   >
-                    <Search className="h-4 w-4 shrink-0 text-[#9E1B26]" />
                     <span className="min-w-0 flex-1 truncate">
                       Título, tema, autor o palabra clave
                     </span>
-                    <span className="rounded-lg bg-[#9E1B26] px-2.5 py-1.5 font-semibold text-white">
-                      Buscar
-                    </span>
+                    <Search className="h-4 w-4 shrink-0 text-[#9E1B26]" />
                   </div>
                 </section>
               </li>

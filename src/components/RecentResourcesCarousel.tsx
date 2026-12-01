@@ -86,7 +86,7 @@ export function RecentResourcesCarousel({ resources, children }: RecentResources
                 left: slideLeft(offset),
                 transform: `translateX(-50%) scale(${scale})`,
                 filter: `brightness(${brightness})`,
-                zIndex: isActive ? 30 : Math.abs(offset) === 1 ? 20 : 10,
+                zIndex: isActive ? 20 : Math.abs(offset) === 1 ? 10 : 0,
               }}
             >
               <ResourceCard
