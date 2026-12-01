@@ -96,8 +96,8 @@ describe("Repositorio IDEAD — datos y filtros", () => {
     const resource = RESOURCES.find((item) => item.id === "ut-idead-pp-didactica-preescolar");
     expect(resource?.file?.kind).toBe("pdf");
     expect(resource?.file?.filename).toBe("didactica-en-edad-preescolar.pdf");
-    expect(resource?.file?.onlineUrl).toMatch(
-      /^\/__l5e\/assets-v1\/[^/]+\/didactica-preescolar\.pdf$/,
+    expect(resource?.file?.onlineUrl).toBe(
+      `${import.meta.env.BASE_URL}practicas/didactica-preescolar.pdf`,
     );
     expect(resource?.file?.downloadUrl).toBe(resource?.file?.onlineUrl);
   });

@@ -1,5 +1,4 @@
 import investigationZip from "@/assets/ova-investigacion/investigacion.zip.asset.json";
-import preschoolPdf from "@/assets/ova-investigacion/didactica-preescolar.pdf.asset.json";
 import ovaCienciasSocialesImg from "@/assets/ciencias sociales .jpeg";
 import ovaInglesMovimientoImg from "@/assets/ingles.jpeg";
 import ppBilbaoIlusionImg from "@/assets/sede la ilucion.jpeg";
@@ -287,8 +286,8 @@ export const RESOURCES: RepositoryResource[] = [
     relatedIds: ["ut-idead-pp-2026-001", "ut-idead-ova-2026-002"],
     file: {
       kind: "pdf",
-      onlineUrl: preschoolPdf.url,
-      downloadUrl: preschoolPdf.url,
+      onlineUrl: `${import.meta.env.BASE_URL}practicas/didactica-preescolar.pdf`,
+      downloadUrl: `${import.meta.env.BASE_URL}practicas/didactica-preescolar.pdf`,
       filename: "didactica-en-edad-preescolar.pdf",
     },
     pedagogicalDetails: {
