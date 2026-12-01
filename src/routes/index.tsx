@@ -5,6 +5,13 @@ import { RESOURCES, type ResourceType } from "@/data/resources";
 import { ResourceCollection } from "@/components/ResourceCollection";
 import heroPhoto from "@/assets/library-hall.png";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -69,19 +76,27 @@ function Index() {
             aria-label="Búsqueda transversal en el repositorio"
             className="mx-auto mt-8 flex max-w-4xl flex-col gap-2 sm:flex-row sm:items-center sm:gap-3"
           >
-            <label htmlFor="home-search-type" className="sr-only">
-              Tipo de contenido
-            </label>
-            <select
-              id="home-search-type"
+            <Select
               value={selectedType}
-              onChange={(e) => setSelectedType(e.target.value as "Todos" | ResourceType)}
-              className="min-h-11 min-w-0 rounded-md bg-background px-4 py-2.5 text-sm font-medium text-foreground shadow-xs focus:outline-none focus:ring-2 focus:ring-ring/30 sm:w-48 sm:shrink-0"
+              onValueChange={(value) => {
+                if (value === "Todos" || value === "OVA" || value === "Práctica pedagógica") {
+                  setSelectedType(value);
+                }
+              }}
             >
-              <option value="Todos">Todos</option>
-              <option value="OVA">OVA</option>
-              <option value="Práctica pedagógica">Práctica pedagógica</option>
-            </select>
+              <SelectTrigger
+                id="home-search-type"
+                aria-label="Tipo de contenido"
+                className="min-h-11 min-w-0 rounded-md bg-background px-4 py-2.5 text-sm font-medium text-foreground shadow-xs focus:ring-ring/30 sm:w-48 sm:shrink-0"
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="border-white/40 bg-white/85 shadow-lg backdrop-blur-md">
+                <SelectItem value="Todos">Todos</SelectItem>
+                <SelectItem value="OVA">OVA</SelectItem>
+                <SelectItem value="Práctica pedagógica">Práctica pedagógica</SelectItem>
+              </SelectContent>
+            </Select>
 
             <div className="flex min-w-0 flex-1 items-center gap-1 rounded-md bg-background shadow-xs focus-within:ring-2 focus-within:ring-ring/30">
               <label htmlFor="home-search-input" className="sr-only">
@@ -107,11 +122,11 @@ function Index() {
             </div>
           </form>
 
-          <div className="mt-7 flex flex-col items-center justify-center gap-3 min-[420px]:flex-row">
+          <div className="mt-7 flex flex-row flex-wrap items-center justify-center gap-2.5">
             <Link
               to="/catalogo"
               search={{ tipo: "OVA" }}
-              className="group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-accent-soft px-6 text-sm font-semibold text-primary-dark shadow-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 min-[420px]:w-auto"
+              className="group inline-flex min-h-10 w-auto items-center justify-center gap-2 rounded-full bg-accent-soft px-4 py-2 text-sm font-semibold text-primary-dark shadow-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               OVAs
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -119,7 +134,7 @@ function Index() {
             <Link
               to="/catalogo"
               search={{ tipo: "Práctica pedagógica" }}
-              className="group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 min-[420px]:w-auto"
+              className="group inline-flex min-h-10 w-auto items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               Prácticas pedagógicas
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
