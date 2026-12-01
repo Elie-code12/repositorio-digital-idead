@@ -87,11 +87,11 @@ function Index() {
               <SelectTrigger
                 id="home-search-type"
                 aria-label="Tipo de contenido"
-                className="min-h-11 min-w-0 rounded-md bg-background px-4 py-2.5 text-sm font-medium text-foreground shadow-xs focus:ring-ring/30 sm:w-48 sm:shrink-0"
+                className="min-h-11 min-w-0 rounded-md border-white/40 bg-white/65 px-4 py-2.5 text-sm font-medium text-foreground shadow-xs backdrop-blur-md focus:ring-ring/30 sm:w-48 sm:shrink-0"
               >
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="border-white/40 bg-white/85 shadow-lg backdrop-blur-md">
+              <SelectContent className="border-white/40 bg-white/65 shadow-lg backdrop-blur-md">
                 <SelectItem value="Todos">Todos</SelectItem>
                 <SelectItem value="OVA">OVA</SelectItem>
                 <SelectItem value="Práctica pedagógica">Práctica pedagógica</SelectItem>
