@@ -26,7 +26,19 @@ export function PdfViewer({ url }: { url: string }) {
         const pdfjs = await import("pdfjs-dist");
         if (cancelled) return;
         pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
-        const task = pdfjs.getDocument({ url });
+        const response = await fetch(url, { credentials: "same-origin" });
+        if (!response.ok) {
+          throw new Error(`No se pudo descargar el PDF (${response.status}).`);
+        }
+        const contentType = response.headers.get("content-type")?.toLowerCase() ?? "";
+        if (contentType.includes("text/html")) {
+          throw new Error("La ubicación del PDF no está disponible.");
+        }
+        const data = await response.arrayBuffer();
+        if (data.byteLength === 0) {
+          throw new Error("El PDF está vacío.");
+        }
+        const task = pdfjs.getDocument({ data });
         destroy = () => {
           void task.destroy();
         };
