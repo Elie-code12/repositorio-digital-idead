@@ -32,13 +32,8 @@ jobs:
       - name: Preparar carpeta de publicación
         run: |
           mkdir -p _site
-          if [ -d "dist/client" ]; then
-            cp -r dist/client/* _site/
-          elif [ -d "dist" ]; then
-            cp -r dist/* _site/
-          elif [ -d ".output/public" ]; then
-            cp -r .output/public/* _site/
-          fi
+          cp -r .output/public/* _site/
+          touch _site/.nojekyll
           if [ -f "_site/_shell.html" ] && [ ! -f "_site/index.html" ]; then
             cp _site/_shell.html _site/index.html
           fi
