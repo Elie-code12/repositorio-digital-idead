@@ -39,7 +39,12 @@ jobs:
           elif [ -d ".output/public" ]; then
             cp -r .output/public/* _site/
           fi
-
+          if [ -f "_site/_shell.html" ] && [ ! -f "_site/index.html" ]; then
+            cp _site/_shell.html _site/index.html
+          fi
+          if [ -f "_site/index.html" ]; then
+            cp _site/index.html _site/404.html
+          fi
       - name: Subir artefacto a Pages
         uses: actions/upload-pages-artifact@v3
         with:
