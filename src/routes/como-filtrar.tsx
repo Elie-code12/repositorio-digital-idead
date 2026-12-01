@@ -245,7 +245,6 @@ function FilterGuidePage() {
                   style={{ transitionDelay: firstStep.isVisible ? "120ms" : "0ms" }}
                 >
                   <StepHeading
-                    icon={<Search className="h-4 w-4" />}
                     title="Explora o busca"
                   />
                   <p className="mt-3 text-sm leading-relaxed text-[#594A45]">
@@ -412,7 +411,7 @@ function StepHeading({
   icon,
   title,
 }: {
-  icon: ReactNode;
+  icon?: ReactNode;
   title: string;
 }) {
   return (
@@ -420,12 +419,14 @@ function StepHeading({
       <div>
         <h2 className="font-serif text-xl leading-tight text-[#6A1017] sm:text-2xl">{title}</h2>
       </div>
-      <span
-        aria-hidden="true"
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#F0D8CF] bg-[#FBF2EC] text-[#9E1B26] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"
-      >
-        {icon}
-      </span>
+      {icon && (
+        <span
+          aria-hidden="true"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#F0D8CF] bg-[#FBF2EC] text-[#9E1B26] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"
+        >
+          {icon}
+        </span>
+      )}
     </div>
   );
 }
