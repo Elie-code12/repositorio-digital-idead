@@ -3,7 +3,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Search } from "lucide-react";
 import { RESOURCES, type ResourceType } from "@/data/resources";
 import { ResourceCollection } from "@/components/ResourceCollection";
-import heroPhoto from "@/assets/hero-biblioteca.webp.asset.json";
+import heroPhoto from "@/assets/library-hall.png";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
@@ -50,7 +50,7 @@ function Index() {
         <img
           aria-hidden="true"
           alt=""
-          src={heroPhoto.url}
+          src={heroPhoto}
           fetchPriority="high"
           className="hero-photo absolute inset-0 h-full w-full object-cover"
         />

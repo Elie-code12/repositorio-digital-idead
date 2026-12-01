@@ -1,8 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
-import utLogo from "@/assets/ut-logo.png.asset.json";
-import ideadLogo from "@/assets/idead-logo.png.asset.json";
+import utLogo from "@/assets/Logo.png";
+import ideadLogo from "@/assets/idead.png";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -61,13 +61,13 @@ export function PortalLayout({ children }: { children: ReactNode }) {
             aria-label="Inicio — Repositorio Digital del IDEAD, Universidad del Tolima"
           >
             <img
-              src={utLogo.url}
+              src={utLogo}
               alt="Universidad del Tolima"
               className="h-10 w-full min-w-0 object-contain sm:h-11 lg:h-14"
             />
             <span aria-hidden="true" className="h-8 w-px shrink-0 bg-border sm:h-9 lg:h-11" />
             <img
-              src={ideadLogo.url}
+              src={ideadLogo}
               alt="IDEAD en los Territorios"
               className="h-10 w-full min-w-0 object-contain sm:h-11 lg:h-14"
             />

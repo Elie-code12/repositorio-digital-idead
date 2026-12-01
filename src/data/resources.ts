@@ -1,10 +1,10 @@
 import investigationZip from "@/assets/ova-investigacion/investigacion.zip.asset.json";
 import preschoolPdf from "@/assets/ova-investigacion/didactica-preescolar.pdf.asset.json";
-import ovaCienciasSocialesImg from "@/assets/ciencias-sociales.jpeg.asset.json";
-import ovaInglesMovimientoImg from "@/assets/ingles.jpeg.asset.json";
-import ppBilbaoIlusionImg from "@/assets/sede-la-ilusion.jpeg.asset.json";
-import ovaInvestigacionImg from "@/assets/investigacion.jpeg.asset.json";
-import ppDidacticaPagina1Img from "@/assets/edad-preescolar.jpeg.asset.json";
+import ovaCienciasSocialesImg from "@/assets/ciencias sociales .jpeg";
+import ovaInglesMovimientoImg from "@/assets/ingles.jpeg";
+import ppBilbaoIlusionImg from "@/assets/sede la ilucion.jpeg";
+import ovaInvestigacionImg from "@/assets/investigación.jpeg";
+import ppDidacticaPagina1Img from "@/assets/edad prescolar.jpeg";
 
 export type ResourceType = "OVA" | "Práctica pedagógica";
 
@@ -110,7 +110,7 @@ export const RESOURCES: RepositoryResource[] = [
     identifier: "UT-IDEAD-OVA-2026-001",
     externalUrl: "https://sites.google.com/ut.edu.co/ova-diana-roxana-navarro/introducci%C3%B3n",
     image: {
-      url: ovaCienciasSocialesImg.url,
+      url: ovaCienciasSocialesImg,
       alt: "Ilustración de ciencias sociales, culturas y geografía",
     },
     relatedIds: ["ut-idead-ova-2026-002", "ut-idead-pp-2026-001", "ut-idead-ova-investigacion"],
@@ -150,7 +150,7 @@ export const RESOURCES: RepositoryResource[] = [
     identifier: "UT-IDEAD-OVA-2026-002",
     externalUrl: "https://sites.google.com/ut.edu.co/inglesenmovimiento/home?authuser=0",
     image: {
-      url: ovaInglesMovimientoImg.url,
+      url: ovaInglesMovimientoImg,
       alt: "Ilustración de niños en movimiento, música y comunicación",
     },
     relatedIds: ["ut-idead-ova-2026-001", "ut-idead-pp-didactica-preescolar"],
@@ -193,7 +193,7 @@ export const RESOURCES: RepositoryResource[] = [
     externalUrl:
       "https://practicaspedagogicasyady.netlify.app/html/institucion-educativa-bilbao-sede-ilusion",
     image: {
-      url: ppBilbaoIlusionImg.url,
+      url: ppBilbaoIlusionImg,
       alt: "Ilustración de enseñanza y aprendizaje en una escuela rural",
     },
     relatedIds: ["ut-idead-ova-2026-001", "ut-idead-pp-didactica-preescolar", "ut-idead-ova-investigacion"],
@@ -234,7 +234,7 @@ export const RESOURCES: RepositoryResource[] = [
     license: "Creative Commons Reconocimiento - NoComercial - CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
     identifier: "UT-IDEAD-OVA-INVESTIGACION",
     image: {
-      url: ovaInvestigacionImg.url,
+      url: ovaInvestigacionImg,
       alt: "Ilustración de investigación, análisis de datos y conocimiento",
     },
     relatedIds: ["ut-idead-ova-2026-001", "ut-idead-pp-2026-001"],
@@ -281,7 +281,7 @@ export const RESOURCES: RepositoryResource[] = [
     license: "Creative Commons Reconocimiento - Compartir Igual 4.0 (CC BY-SA 4.0)",
     identifier: "UT-IDEAD-PP-DIDACTICA-PREESCOLAR",
     image: {
-      url: ppDidacticaPagina1Img.url,
+      url: ppDidacticaPagina1Img,
       alt: "Ilustración de una docente y niños en actividades de educación preescolar",
     },
     relatedIds: ["ut-idead-pp-2026-001", "ut-idead-ova-2026-002"],
