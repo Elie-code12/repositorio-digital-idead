@@ -54,7 +54,7 @@ function ResourceReader() {
         <PdfViewer key={resource.id} url={file.onlineUrl} />
       ) : (
         <iframe
-          src={file.onlineUrl}
+          src={`${import.meta.env.BASE_URL}ovas/investigacion/index.html`}
           title={resource.title}
           sandbox="allow-scripts allow-popups"
           className="block h-[75dvh] min-h-96 w-full border border-border bg-background"
